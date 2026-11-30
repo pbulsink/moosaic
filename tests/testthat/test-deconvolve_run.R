@@ -111,3 +111,20 @@ test_that("deconvolve_run() validates arguments and displays optional progress",
   )
   expect_length(res$components, 1L)
 })
+
+test_that("deconvolve_run() marks the result as deconvolved", {
+  withr::local_options(
+    moosaic.background_component = FALSE,
+    moosaic.als_thresh = 0.3
+  )
+  set.seed(7323)
+  exp <- make_synthetic_run(
+    n_comp = 1,
+    centers = 5,
+    widths = 0.04,
+    spectra = list(setNames(rep(1, 2), c(40, 41))),
+    carbons = 1
+  )
+  res <- suppressMessages(suppressWarnings(deconvolve_run(exp)))
+  expect_identical(attr(res, "stage"), "deconvolved")
+})

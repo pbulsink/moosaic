@@ -149,3 +149,12 @@ test_that("quantify() aborts without components or a usable reference peak", {
     class = "moosaic-error-no_reference_peak"
   )
 })
+
+test_that("quantify() marks the result as quantified", {
+  out <- quantify(
+    mk_qresult(3, 100, "n-heptane", "C7H16"),
+    sample_info("S1"),
+    style = "internal"
+  )
+  expect_identical(attr(out, "stage"), "quantified")
+})

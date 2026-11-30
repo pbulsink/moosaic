@@ -93,3 +93,24 @@ test_that("align_detectors() falls back to xcorr when GCalignR has too few peaks
 test_that("align_detectors() rejects non-experiments", {
   expect_error(align_detectors(list()), class = "moosaic-error-bad_argument")
 })
+
+test_that("align_detectors() marks the result as aligned", {
+  fid <- list(
+    rt = seq(0, 5, length.out = 200),
+    intensity = dnorm(seq(0, 5, length.out = 200), 2.5, 0.5) * 100
+  )
+  ms <- list(
+    data = cbind(rt = c(1, 2, 3), mz = 50, intensity = 1),
+    rt = c(1, 2, 3),
+    tic = c(10, 20, 10),
+    metadata = list()
+  )
+  exp <- .new_gcms_fid_exp(
+    ms = ms,
+    fid = fid,
+    alignment = list(delay = 0, engine = NULL, score = NA, validated = FALSE),
+    processing = list()
+  )
+  out <- suppressWarnings(align_detectors(exp, engine = "xcorr"))
+  expect_identical(attr(out, "stage"), "aligned")
+})

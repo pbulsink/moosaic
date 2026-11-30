@@ -206,3 +206,19 @@ test_that("identify_components() rejects invalid verbose values", {
     )
   }
 })
+
+test_that("identify_components() marks the result as identified", {
+  skip_if_not_installed("mspepsearchr")
+  comps <- list(mk_comp("c1", 2, c(`50` = 1)))
+  res <- structure(
+    list(components = comps, windows = NULL),
+    class = "moosaic_result"
+  )
+  local_mocked_bindings(
+    `.run_mspepsearch` = mock_search(list(
+      c1 = mk_hits("hit", 900, "C7H16", 700)
+    ))
+  )
+  out <- identify_components(res, cal)
+  expect_identical(attr(out, "stage"), "identified")
+})

@@ -93,5 +93,6 @@ summarize_report <- function(quantified, include_solvents = FALSE) {
     info = info,
     include_solvents = include_solvents
   )
+  attr(quantified, "stage") <- "summarised"
   quantified
 }

@@ -77,3 +77,14 @@ test_that("summarize_report() leaves element totals at zero when nothing is quan
   out <- summarize_report(base)
   expect_equal(out$summary$elements$wt_pct, rep(0, 5))
 })
+
+test_that("summarize_report() marks the result as summarised", {
+  out <- summarize_report(
+    mk_quantified() |>
+      (\(x) {
+        x$summary <- NULL
+        x
+      })()
+  )
+  expect_identical(attr(out, "stage"), "summarised")
+})

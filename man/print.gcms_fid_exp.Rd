@@ -17,4 +17,9 @@ Invisibly, x.
 \description{
 Print a gcms_fid_exp object
 }
+\details{
+The header reflects the processing stage: a freshly read experiment
+reports "raw", and one passed through \code{\link[=align_detectors]{align_detectors()}} reports
+"aligned" with the estimated detector delay, engine and score.
+}
 \keyword{internal}

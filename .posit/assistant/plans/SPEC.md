@@ -262,8 +262,12 @@ experiment                       class "gcms_fid_exp"
 | `standardize_ms.R` | `.standardize_ms(raw, call)` | no — `MS1`/`TIC` matrices → `ms` slot; accepts matrix, data.frame or data.table |
 | `standardize_fid.R` | `.standardize_fid(raw, call)` | no |
 | `extract_metadata.R` | `.extract_metadata(x)` | no — attributes → list (drops `dim`, `dimnames`) |
-| `print.gcms_fid_exp.R` | `print.gcms_fid_exp(x, ...)` | yes (S3) |
+| `print.gcms_fid_exp.R` | `print.gcms_fid_exp(x, ...)` | yes (S3); header shows `raw`/`aligned` stage |
 | `is_gcms_fid_exp.R` | `is_gcms_fid_exp(x)` | yes |
+
+The experiment carries a `stage` attribute: unset/`"raw"` after reading, `"aligned"`
+after `align_detectors()`; `print.gcms_fid_exp()` reads it (falling back to the
+`alignment$engine` field) to report the completed step.
 
 **Unit tests:**
 - `.extract_metadata()` returns named list without `dim`/`dimnames`
@@ -479,6 +483,13 @@ C0 columns = measured FID sub-profiles (zero outside segment, ≥ 0), not Gaussi
 | `apportion_fid_area.R` | `.apportion_fid_area(fid_raw_window, C)` | no — shares of fitted signal per scan applied to **raw** FID |
 | `components_to_tibble.R` | `components_to_tibble(components)` | yes |
 | `deconvolve_run.R` | `deconvolve_run(exp, verbose = FALSE)` | yes → `moosaic_result` |
+| `print.moosaic_result.R` | `print.moosaic_result(x, ...)`, `.infer_result_stage(x)` | yes (S3) / no |
+| `print.moosaic_sample.R` | `print.moosaic_sample(x, ...)` | yes (S3) |
+
+The `moosaic_result` carries a `stage` attribute — `"deconvolved"`,
+`"identified"`, `"quantified"`, `"summarised"` — set by the stage functions and
+read by `print.moosaic_result()` (with a content-based fallback in
+`.infer_result_stage()`), so one method summarises the result at any stage.
 
 Component fields: `id, window_id, rt, chromatogram, spectrum, area_fid, area_ms, fid_ms_ratio, residual, explained_variance, is_background`.
 
@@ -644,6 +655,7 @@ Each step: unit tests → implement → stage tests → challenge tests → cove
 | Shoulder windows force PA | `detect_fid_windows()` adds a `shoulder` column (any peak flagged by `.has_shoulder()`); `process_window()` passes it as `estimate_rank(force_pa = )` so a shoulder is not lost when the FID-blind cheap votes agree on too low a rank. |
 | Localized deconvolution | Bound ownership cores by 0.5 min and four FID apexes by default, with padded fit context and deterministic half-open apex ownership. This removes the whole-region rank ceiling without raising the per-fit rank cap. Validate counts and spectra on crowded synthetic runs; real-data component recovery remains a separate challenge. |
 | Identification progress | Preserve batched searching; optional verbose progress advances after the library call and during annotation, not within the search backend. |
+| Print methods & stage tracking | One adaptive `print()` per class (`gcms_fid_exp`, `moosaic_result`, `moosaic_sample`); a `stage` attribute set by each pipeline stage (with a content-based fallback for `moosaic_result`) drives the header. `process_sample()` verbose messages give a one-line baseline verdict (full offset/slope/curvature/noise detail only on failure) and an identification count/quality breakdown. |
 
 ## 20. Later extensions
 

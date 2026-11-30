@@ -162,5 +162,6 @@ quantify <- function(result, info, style = NULL, reference_peak = NULL) {
 
   result$peaks <- peaks
   result$quant <- list(style = style, reference_peak = ref_id, info = info)
+  attr(result, "stage") <- "quantified"
   result
 }
