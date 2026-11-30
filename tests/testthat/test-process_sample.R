@@ -31,7 +31,15 @@ mock_pipeline <- function(env = parent.frame()) {
       function(...) NULL
     },
     align_detectors = mark("align", \(exp, ...) exp),
-    .check_fid_baseline = mark("baseline", \(fid, ...) invisible(NULL)),
+    .check_fid_baseline = mark("baseline", \(fid, ...) {
+      invisible(list(
+        ok = TRUE,
+        offset = 0.001,
+        slope = 1e-04,
+        curvature = 0.002,
+        noise = 0.005
+      ))
+    }),
     deconvolve_run = mark("deconvolve", \(exp, verbose) {
       structure(
         list(components = q$components, alignment = exp$alignment),
@@ -254,4 +262,73 @@ test_that("process_sample() can skip the report summary", {
     process_sample("a.ms", "a.ch", sample_info("S1"), summarize = FALSE)
   )
   expect_null(out$summary)
+})
+
+test_that("process_sample() reports a passing FID baseline succinctly", {
+  calls <- mock_pipeline()
+  withr::local_options(moosaic.library_path = list(tempdir()))
+  local_mocked_bindings(
+    `.check_fid_baseline` = \(fid, ...) {
+      invisible(list(
+        ok = TRUE,
+        offset = 0.001,
+        slope = 1e-04,
+        curvature = 0.002,
+        noise = 0.005
+      ))
+    }
+  )
+  msgs <- testthat::capture_messages(
+    process_sample(
+      "a.ms",
+      "a.ch",
+      sample_info("S1"),
+      style = "internal",
+      summarize = FALSE
+    )
+  )
+  expect_true(any(grepl("FID baseline OK", msgs, fixed = TRUE)))
+})
+
+test_that("process_sample() details a failing FID baseline", {
+  calls <- mock_pipeline()
+  withr::local_options(moosaic.library_path = list(tempdir()))
+  local_mocked_bindings(
+    `.check_fid_baseline` = \(fid, ...) {
+      invisible(list(
+        ok = FALSE,
+        offset = 0.5,
+        slope = 0.01,
+        curvature = 0.3,
+        noise = 0.005
+      ))
+    }
+  )
+  msgs <- suppressWarnings(testthat::capture_messages(
+    process_sample(
+      "a.ms",
+      "a.ch",
+      sample_info("S1"),
+      style = "internal",
+      summarize = FALSE
+    )
+  ))
+  expect_true(any(grepl("FID baseline needs attention", msgs, fixed = TRUE)))
+  expect_true(any(grepl("curvature", msgs, fixed = TRUE)))
+})
+
+test_that("process_sample() summarises identification results", {
+  calls <- mock_pipeline()
+  withr::local_options(moosaic.library_path = list(tempdir()))
+  msgs <- testthat::capture_messages(
+    process_sample(
+      "a.ms",
+      "a.ch",
+      sample_info("S1"),
+      style = "internal",
+      summarize = FALSE
+    )
+  )
+  expect_true(any(grepl("Identified", msgs, fixed = TRUE)))
+  expect_true(any(grepl("analyte component", msgs, fixed = TRUE)))
 })

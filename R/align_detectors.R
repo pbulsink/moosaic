@@ -88,5 +88,6 @@ align_detectors <- function(exp, engine = NULL) {
     max_delay = max_delay,
     step = step
   )
+  attr(exp, "stage") <- "aligned"
   exp
 }

@@ -89,8 +89,10 @@ identify_components <- function(result, ri_cal = NULL, verbose = FALSE) {
   }
   result$components <- comps
   result$identifications <- ids
-  .merge_duplicate_components(
+  result <- .merge_duplicate_components(
     result,
     .get_moosaic_option("duplicate_merge_gap") %||% 0
   )
+  attr(result, "stage") <- "identified"
+  result
 }

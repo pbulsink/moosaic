@@ -50,6 +50,7 @@ deconvolve_run <- function(exp, verbose = FALSE) {
 
   structure(
     list(components = unlist(comps, recursive = FALSE), windows = windows),
-    class = "moosaic_result"
+    class = "moosaic_result",
+    stage = "deconvolved"
   )
 }

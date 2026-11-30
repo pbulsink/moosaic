@@ -74,10 +74,17 @@ process_sample <- function(
   }
   baselinecheck <- .check_fid_baseline(exp$fid) # Todo: poorly resolved samples (like the diesel) have elevated/nonlinear baseline but are acceptable.
   if (verbose) {
-    .moosaic_inform(c(
-      "FID baseline check: {baselinecheck}", #todo: provide more detailed information about the baseline check result
-      "Starting deconvolution of MS data to peaks."
-    ))
+    if (isTRUE(baselinecheck$ok)) {
+      .moosaic_inform(
+        "FID baseline OK (offset {signif(baselinecheck$offset, 3)}, noise {signif(baselinecheck$noise, 3)})."
+      )
+    } else {
+      .moosaic_inform(c(
+        "FID baseline needs attention:",
+        "i" = "offset {signif(baselinecheck$offset, 3)}, slope {signif(baselinecheck$slope, 3)}/min, curvature {signif(baselinecheck$curvature, 3)}, noise {signif(baselinecheck$noise, 3)}."
+      ))
+    }
+    .moosaic_inform("Starting deconvolution of MS data to peaks.")
   }
   result <- deconvolve_run(exp, verbose = verbose) # Todo: turn on deconvolution progress bar if verbose
   if (verbose) {
@@ -88,9 +95,21 @@ process_sample <- function(
   result$alignment <- exp$alignment
   result <- identify_components(result, ri_cal = ri_cal, verbose = verbose)
   if (verbose) {
-    .moosaic_inform(c(
-      "Identified components ..."
-    ))
+    comps <- result$components
+    n_analyte <- sum(!vapply(comps, \(c) isTRUE(c$is_background), logical(1)))
+    n_named <- sum(
+      vapply(comps, \(c) !is.null(c$name) && !is.na(c$name), logical(1))
+    )
+    ids <- result$identifications
+    n_good <- if (!is.null(ids) && nrow(ids) > 0L) {
+      best <- ids[ids$final_rank == 1L, , drop = FALSE]
+      sum(best$final >= 800, na.rm = TRUE)
+    } else {
+      0L
+    }
+    .moosaic_inform(
+      "Identified {n_named} of {n_analyte} analyte component(s); {n_good} with score >= 800."
+    )
   }
   result <- quantify(
     result,
