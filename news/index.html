@@ -37,7 +37,10 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.0.9000" id="moosaic-0009000">moosaic 0.0.0.9000<a class="anchor" aria-label="anchor" href="#moosaic-0009000"></a></h2>
-<ul><li>
+<ul><li>New <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> methods for <code>gcms_fid_exp</code>, <code>moosaic_result</code> and <code>moosaic_sample</code>. Each stage function now stamps a <code>stage</code> attribute so a single adaptive <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> summarises the object at any point in the pipeline.</li>
+<li>
+<code><a href="../reference/process_sample.html">process_sample()</a></code> verbose output now gives a clear FID baseline verdict (with numeric detail only when it fails) and an identification count/quality breakdown, replacing the placeholder messages.</li>
+<li>
 <code><a href="../reference/process_sample.html">process_sample()</a></code> validates processing options and the spectral search library before reading input files.</li>
 <li>
 <code><a href="../reference/deconvolve_run.html">deconvolve_run()</a></code> supports optional progress reporting and retains localized components by non-overlapping apex ownership, with core-only FID integration to avoid counting overlapping context twice.</li>

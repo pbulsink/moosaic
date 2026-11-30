@@ -56,33 +56,12 @@ An object of class `moosaic_sample`: a list of the validated arguments.
 
 ``` r
 sample_info("S1", density = 0.85, analyst = c("A", "B"))
-#> $sample_id
-#> [1] "S1"
-#> 
-#> $sample_name
-#> [1] ""
-#> 
-#> $project_code
-#> [1] ""
-#> 
-#> $analyst
-#> [1] "A/B"
-#> 
-#> $density
-#> [1] 0.85
-#> 
-#> $methanol_wt_pct
-#> [1] 0
-#> 
-#> $water_wt_pct
-#> [1] 0
-#> 
-#> $dilution
-#> [1] 1
-#> 
-#> $report_date
-#> [1] "2026-11-30"
-#> 
-#> attr(,"class")
-#> [1] "moosaic_sample"
+#> ── Sample metadata ─────────────────────────────────────────────────────────────
+#> ID:           S1
+#> Analyst:      A/B
+#> Density:      0.85 g/mL
+#> Dilution:     1
+#> Methanol:     0 wt%
+#> Water:        0 wt%
+#> Report date:  2026-11-30
 ```

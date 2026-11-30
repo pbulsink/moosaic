@@ -2,6 +2,15 @@
 
 ## moosaic 0.0.0.9000
 
+- New [`print()`](https://rdrr.io/r/base/print.html) methods for
+  `gcms_fid_exp`, `moosaic_result` and `moosaic_sample`. Each stage
+  function now stamps a `stage` attribute so a single adaptive
+  [`print()`](https://rdrr.io/r/base/print.html) summarises the object
+  at any point in the pipeline.
+- [`process_sample()`](https://pbulsink.github.io/moosaic/reference/process_sample.md)
+  verbose output now gives a clear FID baseline verdict (with numeric
+  detail only when it fails) and an identification count/quality
+  breakdown, replacing the placeholder messages.
 - [`process_sample()`](https://pbulsink.github.io/moosaic/reference/process_sample.md)
   validates processing options and the spectral search library before
   reading input files.

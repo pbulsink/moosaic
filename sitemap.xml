@@ -55,6 +55,7 @@
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-from_als_output.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-get_moosaic_option.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-half_width_sigma.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/dot-infer_result_stage.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-integrate_trapezoid.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-interpolate_unknowns.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-is_background_component.html</loc></url>
@@ -120,6 +121,8 @@
 <url><loc>https://pbulsink.github.io/moosaic/reference/moosaic-package.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/moosaic_options.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/print.gcms_fid_exp.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/print.moosaic_result.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/print.moosaic_sample.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/process_sample.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/process_window.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/quantify.html</loc></url>

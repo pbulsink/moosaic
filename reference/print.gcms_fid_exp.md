@@ -22,3 +22,10 @@ print(x, ...)
 ## Value
 
 Invisibly, x.
+
+## Details
+
+The header reflects the processing stage: a freshly read experiment
+reports "raw", and one passed through
+[`align_detectors()`](https://pbulsink.github.io/moosaic/reference/align_detectors.md)
+reports "aligned" with the estimated detector delay, engine and score.
