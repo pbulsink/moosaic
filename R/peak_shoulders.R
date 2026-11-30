@@ -4,7 +4,7 @@
 #' @param rt Numeric vector of times, same length as `y`.
 #' @param apex,start,end Integer indices of the peak apex and bounds in `y`.
 #' @param depth_frac Numeric; a second-derivative dip must have a prominence
-#'   of at least this fraction of the apex's second-derivative depth.
+#'   of at least this fraction of the second-derivative depth at the apex.
 #' @param width_frac Numeric; second-derivative filter length as a fraction of
 #'   the peak width in points (adapts to peak width and sampling rate).
 #' @param noise Numeric; white-noise SD of the unsmoothed signal. The dip
@@ -27,7 +27,10 @@
 #'   second derivative is positive, is still found. On synthetic Gaussians at
 #'   moderate noise, a 10% component 3 sigma from the apex is reliably found;
 #'   5% components, or components 2.5 sigma or less away, generally are not:
-#'   their dips are no larger than noise dips.
+#'   their dips are no larger than noise dips. At 2 sigma separation even a 10%
+#'   component produces no local minimum in the second derivative (the main
+#'   peak's curvature is still monotone decreasing there), so it is not
+#'   detectable by this method.
 #'
 #'   The noise gate slides with distance from the apex. Peak sigma is
 #'   estimated from the full width at half maximum (FWHM / 2.355) of `y`. A dip
@@ -66,10 +69,13 @@
   dt <- (rt[ctx[length(ctx)]] - rt[ctx[1]]) / (length(ctx) - 1)
   # Raw-noise propagation overstates d2 noise on smoothed y: conservative
   d2_noise <- noise * sqrt(sum(.sg_coefs(w, 3L, 2L)^2)) / dt^2
+  apex_rel <- apex - start + 1L
+  # Depth is referenced to the apex curvature, not min(d2): the window minimum
+  # is dominated by noise wiggles at the context edges, not the peak apex.
   sh <- .find_shoulders(
     d2,
-    apex - start + 1L,
-    min_prominence = depth_frac * abs(min(d2)),
+    apex_rel,
+    min_prominence = depth_frac * abs(d2[apex_rel]),
     tol = tol
   )
   if (length(sh) > 0L && noise > 0) {
