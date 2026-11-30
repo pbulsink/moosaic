@@ -21,7 +21,10 @@
 #'   `moosaic.disallowed_element_penalty` per atom.
 #'   With `verbose = TRUE`, progress advances after the batched library search
 #'   and as annotations are applied; the search itself does not report
-#'   per-component progress.
+#'   per-component progress. Finally, same-name components whose apexes lie
+#'   within `moosaic.duplicate_merge_gap` minutes are merged
+#'   (`.merge_duplicate_components()`); `identifications` keeps every
+#'   original component's candidates.
 #'
 #' @examples
 #' \dontrun{
@@ -86,5 +89,8 @@ identify_components <- function(result, ri_cal = NULL, verbose = FALSE) {
   }
   result$components <- comps
   result$identifications <- ids
-  result
+  .merge_duplicate_components(
+    result,
+    .get_moosaic_option("duplicate_merge_gap") %||% 0
+  )
 }

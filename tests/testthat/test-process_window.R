@@ -60,6 +60,75 @@ test_that("process_window() forces parallel analysis only for shoulder windows",
   expect_equal(seen, c(TRUE, FALSE))
 })
 
+mk_hidden <- function() {
+  # Analyte buried in the FID under a larger neighbour
+  make_synthetic_run(
+    n_comp = 2,
+    centers = c(10, 10.03),
+    widths = c(0.04, 0.04),
+    spectra = list(spec(c(40, 41, 42)), spec(c(55, 56, 70))),
+    carbons = c(10, 8)
+  )
+}
+
+test_that("process_window() adds an MS-only component when signals are 'both'", {
+  local_mocked_bindings(
+    estimate_rank = \(...) list(rank = 1L, confidence = 1, votes = c(fid = 1L))
+  )
+  withr::local_options(
+    moosaic.background_component = FALSE,
+    moosaic.als_thresh = 0.3
+  )
+  exp <- mk_hidden()
+  win <- list(window_id = 1L, start_rt = 9.85, end_rt = 10.2)
+
+  withr::local_options(moosaic.peak_detection_signals = "fid-only")
+  expect_length(suppressMessages(process_window(win, exp)), 1L)
+
+  withr::local_options(moosaic.peak_detection_signals = "both")
+  comps <- suppressMessages(process_window(win, exp))
+  expect_length(comps, 2L)
+  rts <- sort(vapply(comps, \(x) x$rt, numeric(1)))
+  scan <- 0.27 / 60
+  expect_lt(abs(rts[2] - 10.03), scan * 2)
+  hidden <- comps[[which.max(vapply(comps, \(x) x$rt, numeric(1)))]]
+  top <- names(sort(hidden$spectrum, decreasing = TRUE))[1:3]
+  expect_setequal(top, c("55", "56", "70"))
+  expect_true(all(vapply(comps, \(x) x$area_fid > 0, logical(1))))
+})
+
+test_that("process_window() rejects an unknown peak_detection_signals value", {
+  withr::local_options(moosaic.peak_detection_signals = "ms")
+  expect_error(
+    process_window(pair_window, mk_pair()),
+    class = "moosaic-error-bad_option"
+  )
+})
+
+test_that("process_window() caps the rank at the resolvable FID peaks", {
+  withr::local_options(
+    moosaic.background_component = FALSE,
+    moosaic.window_split_extra = 0L
+  )
+  seen <- integer()
+  local_mocked_bindings(
+    estimate_rank = \(...) list(rank = 6L, confidence = 1, votes = c(svd = 6L)),
+    fit_window = \(D, rank, ...) {
+      seen <<- c(seen, rank)
+      stop("stop after rank")
+    }
+  )
+  exp <- mk_pair()
+  expect_error(process_window(pair_window, exp), "stop after rank")
+  expect_error(
+    process_window(c(pair_window, has_shoulder = TRUE), exp),
+    "stop after rank"
+  )
+  withr::local_options(moosaic.window_split_extra = NULL)
+  expect_error(process_window(pair_window, exp), "stop after rank")
+  expect_equal(seen, c(2L, 3L, 6L))
+})
+
 test_that("process_window() rejects a bad exp", {
   expect_error(
     process_window(pair_window, 1),

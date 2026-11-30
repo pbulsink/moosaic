@@ -57,6 +57,30 @@ test_that("identify_components() annotates analytes in one search and skips back
   )
 })
 
+test_that("identify_components() merges same-name duplicates within merge_gap", {
+  res <- structure(
+    list(
+      components = list(
+        mk_comp("w1_c1", 2, c(`78` = 1)),
+        mk_comp("w1_c2", 2.02, c(`78` = 1))
+      ),
+      windows = tibble::tibble(window_id = 1L)
+    ),
+    class = "moosaic_result"
+  )
+  tbl <- list(
+    w1_c1 = mk_hits("Benzene", 900, "C6H6", 650),
+    w1_c2 = mk_hits("Benzene", 880, "C6H6", 650)
+  )
+  local_mocked_bindings(.run_mspepsearch = mock_search(tbl))
+  withr::local_options(moosaic.duplicate_merge_gap = 0.05)
+  out <- identify_components(res, ri_cal = cal)
+  expect_length(out$components, 1L)
+  expect_equal(out$components[[1]]$area_fid, 2)
+  withr::local_options(moosaic.duplicate_merge_gap = 0)
+  expect_length(identify_components(res, ri_cal = cal)$components, 2L)
+})
+
 test_that("identify_components() skips components with no searchable spectrum", {
   ok <- mk_comp("w1_c1", 2, c(`78` = 1))
   empty <- mk_comp("w1_c2", 8, c(`94` = 0, `95` = NA))
