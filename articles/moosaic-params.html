@@ -485,6 +485,17 @@ disables</td>
 <td><code>8L</code></td>
 <td>Minimum MS scans per window before a warning is issued</td>
 </tr>
+<tr class="even">
+<td><code>moosaic.window_split_extra</code></td>
+<td><code>0L</code></td>
+<td>Extra FID segments allowed beyond resolvable peaks
+(<code>NULL</code> = uncapped)</td>
+</tr>
+<tr class="odd">
+<td><code>moosaic.duplicate_merge_gap</code></td>
+<td><code>0.05</code></td>
+<td>Max apex gap (min) for merging same-name components</td>
+</tr>
 </tbody>
 </table>
 <ul>
@@ -523,6 +534,18 @@ MCR-ALS needs enough rows to support the estimated rank (plus the
 background column when enabled); very small windows are exactly where
 fits tend to be weakest, so their components carry low rank confidence
 in the reports.</li>
+<li>
+<strong><code>moosaic.window_split_extra</code></strong> (default
+<code>0L</code>) — FID-seeded components per window are capped at the
+resolvable FID peaks, plus one for a flagged shoulder, plus this value.
+Without the cap a high rank vote cut the FID at arbitrary midpoints and
+split one compound into several. <code>NULL</code> removes the cap.
+Buried analytes are better recovered with MS perception (below).</li>
+<li>
+<strong><code>moosaic.duplicate_merge_gap</code></strong> (default
+<code>0.05</code> min) — after identification, same-name components
+whose apexes are within this gap are merged: the best-scoring member is
+kept and FID/MS areas are summed. <code>0</code> disables merging.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -615,6 +638,63 @@ for parallel analysis (the rank estimate is the count of leading
 singular values above its 95th percentile). More iterations tighten the
 reference at linear cost; fewer make the vote noisier.</li>
 </ul>
+</div>
+<div class="section level2">
+<h2 id="ms-driven-component-perception">MS-driven component perception<a class="anchor" aria-label="anchor" href="#ms-driven-component-perception"></a>
+</h2>
+<p>Off by default. When
+<code>moosaic.peak_detection_signals = "both"</code>,
+<code><a href="../reference/process_window.html">process_window()</a></code> also perceives components AMDIS-style from
+co-apexing ion chromatograms, so analytes buried under a larger FID peak
+(no FID apex or shoulder) still get their own ALS column. Their spectra
+come from the model-ion peak shape, and their FID area is apportioned by
+ALS scan shares.</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>moosaic.peak_detection_signals</code></td>
+<td><code>"fid-only"</code></td>
+<td>
+<code>"fid-only"</code> or <code>"both"</code> (FID plus MS
+perception)</td>
+</tr>
+<tr class="even">
+<td><code>moosaic.ms_perception_snr</code></td>
+<td><code>10</code></td>
+<td>Ion apex must reach this multiple of the ion’s noise</td>
+</tr>
+<tr class="odd">
+<td><code>moosaic.ms_perception_min_ions</code></td>
+<td><code>3L</code></td>
+<td>Ions needed for a perceived component</td>
+</tr>
+<tr class="even">
+<td><code>moosaic.ms_perception_tolerance</code></td>
+<td><code>1.5</code></td>
+<td>Maximum apex spread in a group, in scans</td>
+</tr>
+<tr class="odd">
+<td><code>moosaic.ms_perception_min_shape</code></td>
+<td><code>0.7</code></td>
+<td>Minimum profile correlation with the model ion</td>
+</tr>
+<tr class="even">
+<td><code>moosaic.ms_perception_max_seeds</code></td>
+<td><code>3L</code></td>
+<td>Maximum MS-only components added per window</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="mcr-als-fit">MCR-ALS fit<a class="anchor" aria-label="anchor" href="#mcr-als-fit"></a>

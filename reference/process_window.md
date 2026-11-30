@@ -30,3 +30,27 @@ process_window(window, exp)
 
 A list of `moosaic_component` objects. A flat background component is
 added last when `moosaic.background_component` is `TRUE`.
+
+## Details
+
+The number of FID-seeded columns is capped at the number of resolvable
+FID peaks
+([`.rank_fid()`](https://pbulsink.github.io/moosaic/reference/dot-rank_fid.md)),
+plus one when the window has a flagged shoulder, plus
+`moosaic.window_split_extra` (default 0). This stops the FID being cut
+at arbitrary midpoints to reach a high rank vote, which produced
+same-compound duplicates. Set the option to `NULL` to restore the
+uncapped behaviour.
+
+When `moosaic.peak_detection_signals` is `"both"`, components are also
+perceived from co-apexing ion chromatograms
+([`.ms_component_perception()`](https://pbulsink.github.io/moosaic/reference/dot-ms_component_perception.md)).
+Those not explained by an FID-derived column are added as extra ALS
+columns seeded with their model-ion chromatogram
+([`.add_ms_seeds()`](https://pbulsink.github.io/moosaic/reference/dot-add_ms_seeds.md),
+at most `moosaic.ms_perception_max_seeds`), and their spectra are taken
+from the model-ion peak shape
+([`.model_peak_spectrum()`](https://pbulsink.github.io/moosaic/reference/dot-model_peak_spectrum.md)).
+Their FID area is apportioned by ALS scan shares like any other
+component. With `"fid-only"` (default) only FID-derived columns are
+fitted.

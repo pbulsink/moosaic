@@ -43,7 +43,10 @@ that is neither listed there nor in `moosaic.allowed_elements` is also
 penalised by `moosaic.disallowed_element_penalty` per atom. With
 `verbose = TRUE`, progress advances after the batched library search and
 as annotations are applied; the search itself does not report
-per-component progress.
+per-component progress. Finally, same-name components whose apexes lie
+within `moosaic.duplicate_merge_gap` minutes are merged
+([`.merge_duplicate_components()`](https://pbulsink.github.io/moosaic/reference/dot-merge_duplicate_components.md));
+`identifications` keeps every original component's candidates.
 
 ## Examples
 

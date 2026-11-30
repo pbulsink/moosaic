@@ -83,6 +83,12 @@ A named list of defaults (not assigned to
 #> $moosaic.min_scans_per_window
 #> [1] 8
 #> 
+#> $moosaic.window_split_extra
+#> [1] 0
+#> 
+#> $moosaic.duplicate_merge_gap
+#> [1] 0.05
+#> 
 #> $moosaic.rank_methods
 #> [1] "fid" "svd" "bic" "pfr" "pa" 
 #> 
@@ -97,6 +103,24 @@ A named list of defaults (not assigned to
 #> 
 #> $moosaic.pa_iterations
 #> [1] 50
+#> 
+#> $moosaic.peak_detection_signals
+#> [1] "fid-only"
+#> 
+#> $moosaic.ms_perception_snr
+#> [1] 10
+#> 
+#> $moosaic.ms_perception_min_ions
+#> [1] 3
+#> 
+#> $moosaic.ms_perception_tolerance
+#> [1] 1.5
+#> 
+#> $moosaic.ms_perception_min_shape
+#> [1] 0.7
+#> 
+#> $moosaic.ms_perception_max_seeds
+#> [1] 3
 #> 
 #> $moosaic.background_component
 #> [1] TRUE

@@ -69,6 +69,24 @@ the cheaper rank methods.</p></dd>
     <p>A list of <code>moosaic_component</code> objects. A flat background component
 is added last when <code>moosaic.background_component</code> is <code>TRUE</code>.</p>
     </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The number of FID-seeded columns is capped at the number of
+resolvable FID peaks (<code><a href="dot-rank_fid.html">.rank_fid()</a></code>), plus one when the window has a
+flagged shoulder, plus <code>moosaic.window_split_extra</code> (default 0). This
+stops the FID being cut at arbitrary midpoints to reach a high rank vote,
+which produced same-compound duplicates. Set the option to <code>NULL</code> to
+restore the uncapped behaviour.</p>
+<p>When <code>moosaic.peak_detection_signals</code> is <code>"both"</code>, components are
+also perceived from co-apexing ion chromatograms
+(<code><a href="dot-ms_component_perception.html">.ms_component_perception()</a></code>). Those not explained by an FID-derived
+column are added as extra ALS columns seeded with their model-ion
+chromatogram (<code><a href="dot-add_ms_seeds.html">.add_ms_seeds()</a></code>, at most
+<code>moosaic.ms_perception_max_seeds</code>), and their spectra are taken from the
+model-ion peak shape (<code><a href="dot-model_peak_spectrum.html">.model_peak_spectrum()</a></code>). Their FID area is
+apportioned by ALS scan shares like any other component. With
+<code>"fid-only"</code> (default) only FID-derived columns are fitted.</p>
+    </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

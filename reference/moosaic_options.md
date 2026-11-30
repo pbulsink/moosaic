@@ -40,6 +40,9 @@ moosaic_options()
 #> $moosaic.disallowed_element_penalty
 #> [1] 100
 #> 
+#> $moosaic.duplicate_merge_gap
+#> [1] 0.05
+#> 
 #> $moosaic.element_penalties
 #>   N   S  Cl  Br  Si   P 
 #>  50  50 100 100  25 100 
@@ -59,6 +62,21 @@ moosaic_options()
 #> $moosaic.min_scans_per_window
 #> [1] 8
 #> 
+#> $moosaic.ms_perception_max_seeds
+#> [1] 3
+#> 
+#> $moosaic.ms_perception_min_ions
+#> [1] 3
+#> 
+#> $moosaic.ms_perception_min_shape
+#> [1] 0.7
+#> 
+#> $moosaic.ms_perception_snr
+#> [1] 10
+#> 
+#> $moosaic.ms_perception_tolerance
+#> [1] 1.5
+#> 
 #> $moosaic.mz_bin
 #> [1] 1
 #> 
@@ -70,6 +88,9 @@ moosaic_options()
 #> 
 #> $moosaic.pa_iterations
 #> [1] 50
+#> 
+#> $moosaic.peak_detection_signals
+#> [1] "fid-only"
 #> 
 #> $moosaic.peak_min_height_snr
 #> [1] 5
@@ -121,5 +142,8 @@ moosaic_options()
 #> 
 #> $moosaic.window_padding
 #> [1] 0.02
+#> 
+#> $moosaic.window_split_extra
+#> [1] 0
 #> 
 ```

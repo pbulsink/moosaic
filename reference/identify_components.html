@@ -84,7 +84,10 @@ neither listed there nor in <code>moosaic.allowed_elements</code> is also penali
 <code>moosaic.disallowed_element_penalty</code> per atom.
 With <code>verbose = TRUE</code>, progress advances after the batched library search
 and as annotations are applied; the search itself does not report
-per-component progress.</p>
+per-component progress. Finally, same-name components whose apexes lie
+within <code>moosaic.duplicate_merge_gap</code> minutes are merged
+(<code><a href="dot-merge_duplicate_components.html">.merge_duplicate_components()</a></code>); <code>identifications</code> keeps every
+original component's candidates.</p>
     </div>
 
     <div class="section level2">
