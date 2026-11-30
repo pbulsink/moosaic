@@ -21,6 +21,16 @@ set_moosaic_options <- function(...) {
 
   defaults <- .moosaic_default_options()
 
+  # Every argument must be a named `name = value` pair
+  arg_names <- names(dots)
+  if (is.null(arg_names) || any(is.na(arg_names) | arg_names == "")) {
+    .moosaic_abort(
+      "all arguments must be named, as in {.code name = value}",
+      class = "unnamed_option",
+      call = rlang::caller_env()
+    )
+  }
+
   # Validate all names
   for (name in names(dots)) {
     full_name <- paste0("moosaic.", name)

@@ -23,3 +23,21 @@ is added last when \code{moosaic.background_component} is \code{TRUE}.
 Extracts the window's MS matrix and FID, estimates the rank, builds FID
 constraints, fits by MCR-ALS and assembles components.
 }
+\details{
+The number of FID-seeded columns is capped at the number of
+resolvable FID peaks (\code{.rank_fid()}), plus one when the window has a
+flagged shoulder, plus \code{moosaic.window_split_extra} (default 0). This
+stops the FID being cut at arbitrary midpoints to reach a high rank vote,
+which produced same-compound duplicates. Set the option to \code{NULL} to
+restore the uncapped behaviour.
+
+When \code{moosaic.peak_detection_signals} is \code{"both"}, components are
+also perceived from co-apexing ion chromatograms
+(\code{.ms_component_perception()}). Those not explained by an FID-derived
+column are added as extra ALS columns seeded with their model-ion
+chromatogram (\code{.add_ms_seeds()}, at most
+\code{moosaic.ms_perception_max_seeds}), and their spectra are taken from the
+model-ion peak shape (\code{.model_peak_spectrum()}). Their FID area is
+apportioned by ALS scan shares like any other component. With
+\code{"fid-only"} (default) only FID-derived columns are fitted.
+}

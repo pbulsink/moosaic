@@ -36,12 +36,21 @@
     moosaic.window_max_width = 0.5,
     moosaic.window_max_peaks = 4L,
     moosaic.min_scans_per_window = 8L,
+    moosaic.window_split_extra = 0L,
+    moosaic.duplicate_merge_gap = 0.05,
     # Rank estimation
     moosaic.rank_methods = c("fid", "svd", "bic", "pfr", "pa"),
     moosaic.rank_max = 6L,
     moosaic.svd_var_threshold = 0.99,
     moosaic.pfr_cutoff = 0.95,
     moosaic.pa_iterations = 50L,
+    # MS-driven component perception
+    moosaic.peak_detection_signals = "fid-only",
+    moosaic.ms_perception_snr = 10,
+    moosaic.ms_perception_min_ions = 3L,
+    moosaic.ms_perception_tolerance = 1.5,
+    moosaic.ms_perception_min_shape = 0.7,
+    moosaic.ms_perception_max_seeds = 3L,
     # ALS
     moosaic.background_component = TRUE,
     moosaic.als_maxiter = 100L,

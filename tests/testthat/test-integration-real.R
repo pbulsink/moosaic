@@ -27,7 +27,9 @@ test_that("real phenols-in-diesel run: process_sample() finds the target oxygena
   # Challenge Register); xcorr agrees with FID/TIC apex times to ~0.01 min.
   withr::local_options(
     moosaic.library_path = as.list(nist_libs),
-    moosaic.align_engine = "xcorr"
+    moosaic.align_engine = "xcorr",
+    # 1-octanol is buried in the FID; only MS perception resolves it
+    moosaic.peak_detection_signals = "both"
   )
 
   info <- sample_info(

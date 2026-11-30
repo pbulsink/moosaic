@@ -33,7 +33,10 @@ neither listed there nor in \code{moosaic.allowed_elements} is also penalised by
 \code{moosaic.disallowed_element_penalty} per atom.
 With \code{verbose = TRUE}, progress advances after the batched library search
 and as annotations are applied; the search itself does not report
-per-component progress.
+per-component progress. Finally, same-name components whose apexes lie
+within \code{moosaic.duplicate_merge_gap} minutes are merged
+(\code{.merge_duplicate_components()}); \code{identifications} keeps every
+original component's candidates.
 }
 \examples{
 \dontrun{

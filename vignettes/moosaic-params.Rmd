@@ -221,6 +221,8 @@ retention-time domains that MCR-ALS fits.
 | `moosaic.window_max_width` | `0.5` | Maximum ownership-core width (min); `Inf` disables |
 | `moosaic.window_max_peaks` | `4L` | Target maximum FID apexes per ownership core; `Inf` disables |
 | `moosaic.min_scans_per_window` | `8L` | Minimum MS scans per window before a warning is issued |
+| `moosaic.window_split_extra` | `0L` | Extra FID segments allowed beyond resolvable peaks (`NULL` = uncapped) |
+| `moosaic.duplicate_merge_gap` | `0.05` | Max apex gap (min) for merging same-name components |
 
 - **`moosaic.window_padding`** — minutes added to each side of every detected
   peak before merging. Padding gives the fit slack for residual sub-scan
@@ -247,6 +249,15 @@ retention-time domains that MCR-ALS fits.
   the background column when enabled); very small windows are exactly where fits
   tend to be weakest, so their components carry low rank confidence in the
   reports.
+- **`moosaic.window_split_extra`** (default `0L`) — FID-seeded components per
+  window are capped at the resolvable FID peaks, plus one for a flagged
+  shoulder, plus this value. Without the cap a high rank vote cut the FID at
+  arbitrary midpoints and split one compound into several. `NULL` removes the
+  cap. Buried analytes are better recovered with MS perception (below).
+- **`moosaic.duplicate_merge_gap`** (default `0.05` min) — after
+  identification, same-name components whose apexes are within this gap are
+  merged: the best-scoring member is kept and FID/MS areas are summed. `0`
+  disables merging.
 
 ## Rank estimation
 
@@ -291,6 +302,23 @@ the number of analyte components in each window.
   build the reference distribution for parallel analysis (the rank estimate is
   the count of leading singular values above its 95th percentile). More
   iterations tighten the reference at linear cost; fewer make the vote noisier.
+
+## MS-driven component perception
+
+Off by default. When `moosaic.peak_detection_signals = "both"`,
+`process_window()` also perceives components AMDIS-style from co-apexing ion
+chromatograms, so analytes buried under a larger FID peak (no FID apex or
+shoulder) still get their own ALS column. Their spectra come from the
+model-ion peak shape, and their FID area is apportioned by ALS scan shares.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `moosaic.peak_detection_signals` | `"fid-only"` | `"fid-only"` or `"both"` (FID plus MS perception) |
+| `moosaic.ms_perception_snr` | `10` | Ion apex must reach this multiple of the ion's noise |
+| `moosaic.ms_perception_min_ions` | `3L` | Ions needed for a perceived component |
+| `moosaic.ms_perception_tolerance` | `1.5` | Maximum apex spread in a group, in scans |
+| `moosaic.ms_perception_min_shape` | `0.7` | Minimum profile correlation with the model ion |
+| `moosaic.ms_perception_max_seeds` | `3L` | Maximum MS-only components added per window |
 
 ## MCR-ALS fit
 
