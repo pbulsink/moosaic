@@ -3,8 +3,11 @@
 #' @param x A `moosaic_result` after [quantify()].
 #'
 #' @return A tibble with one row per peak and columns `Peak No.`,
-#'   `Compound Name`, `Retention Time` (text, minutes), `Compound Formula`,
-#'   `Compound Molar Mass`, `Area (FID)`, `Amount (ug/mL)`,
+#'   `Compound Name`, `Retention Time` (text, minutes, 3 decimal places),
+#'   `Compound Formula`, `Compound Molar Mass` (text, 1 decimal place),
+#'   `Area (FID)` (text, 3
+#'   significant figures with at most 3 decimals), `Amount (ug/mL)` (text,
+#'   same format),
 #'   `Target or Relative`, `MS Match Score`, `Area (MS)`, `FID/MS Ratio`,
 #'   `Rank Confidence`, `RI Delta` (observed minus library) and `Final Score`
 #'   (match factor less RI and element penalties). Scores are `NA` for
@@ -22,11 +25,11 @@ total_compound_table <- function(x) {
   tibble::tibble(
     `Peak No.` = seq_len(nrow(p)),
     `Compound Name` = p$name,
-    `Retention Time` = format(round(p$rt, 3), trim = TRUE),
+    `Retention Time` = sprintf("%.3f", p$rt),
     `Compound Formula` = p$formula,
-    `Compound Molar Mass` = round(p$mw, 3),
-    `Area (FID)` = p$area,
-    `Amount (ug/mL)` = round(p$amount_ug_ml, 3),
+    `Compound Molar Mass` = sprintf("%.1f", p$mw),
+    `Area (FID)` = .report_format_num(p$area),
+    `Amount (ug/mL)` = .report_format_num(p$amount_ug_ml),
     `Target or Relative` = p$quant_basis,
     `MS Match Score` = p$score,
     `Area (MS)` = p$area_ms,

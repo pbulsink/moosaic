@@ -11,6 +11,9 @@
 #' @param style,reference_peak Quantification options; see [quantify()].
 #' @param include_solvents,summarize Whether to include solvent peaks in the
 #'   summary, and whether to run [summarize_report()] at all.
+#' @param report_path Output path for the automated reports; `NULL` (default)
+#'   writes nothing. When a path is given, [write_pdf_report()] and
+#'   [write_excel_report()] each write to it with their extension applied.
 #' @param verbose Whether to print detailed information about the processing steps.
 #'
 #' @details Validates function arguments and configured processing options,
@@ -23,6 +26,12 @@
 #' @examples
 #' \dontrun{
 #' res <- process_sample("run.ms", "run.ch", sample_info("S1", density = 0.85))
+#' res <- process_sample(
+#'   "run.ms",
+#'   "run.ch",
+#'   sample_info("S1", density = 0.85),
+#'   report_path = "report.pdf"
+#' )
 #' write_excel_report(res)
 #' }
 #'
@@ -36,6 +45,7 @@ process_sample <- function(
   reference_peak = NULL,
   include_solvents = FALSE,
   summarize = TRUE,
+  report_path = NULL,
   verbose = TRUE
 ) {
   call <- rlang::current_env()
@@ -52,6 +62,7 @@ process_sample <- function(
     reference_peak = reference_peak,
     include_solvents = include_solvents,
     summarize = summarize,
+    report_path = report_path,
     verbose = verbose,
     call = call
   )
@@ -123,12 +134,23 @@ process_sample <- function(
     }
     result <- summarize_report(result, include_solvents = include_solvents)
   }
+  if (!is.null(report_path)) {
+    pdf_path <- paste0(tools::file_path_sans_ext(report_path), ".pdf")
+    xlsx_path <- paste0(tools::file_path_sans_ext(report_path), ".xlsx")
+    if (verbose) {
+      .moosaic_inform(
+        "Writing reports to {.file {pdf_path}} and {.file {xlsx_path}}."
+      )
+    }
+    write_pdf_report(result, pdf_path)
+    write_excel_report(result, xlsx_path)
+  }
   result
 }
 
 #' Validate process_sample() arguments and processing options
 #'
-#' @param ri_cal,style,reference_peak,include_solvents,summarize,verbose
+#' @param ri_cal,style,reference_peak,include_solvents,summarize,report_path,verbose
 #'   Arguments passed to [process_sample()].
 #' @param call Call environment for errors.
 #'
@@ -140,9 +162,11 @@ process_sample <- function(
   reference_peak,
   include_solvents,
   summarize,
+  report_path,
   verbose,
   call = rlang::caller_env()
 ) {
+  .check_report_path(report_path, call)
   for (arg in c("include_solvents", "summarize", "verbose")) {
     value <- get(arg)
     if (!rlang::is_bool(value)) {

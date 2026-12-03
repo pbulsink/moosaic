@@ -13,6 +13,7 @@ process_sample(
   reference_peak = NULL,
   include_solvents = FALSE,
   summarize = TRUE,
+  report_path = NULL,
   verbose = TRUE
 )
 }
@@ -28,6 +29,10 @@ files.}
 
 \item{include_solvents, summarize}{Whether to include solvent peaks in the
 summary, and whether to run \code{\link[=summarize_report]{summarize_report()}} at all.}
+
+\item{report_path}{Output path for the automated reports; \code{NULL} (default)
+writes nothing. When a path is given, \code{\link[=write_pdf_report]{write_pdf_report()}} and
+\code{\link[=write_excel_report]{write_excel_report()}} each write to it with their extension applied.}
 
 \item{verbose}{Whether to print detailed information about the processing steps.}
 }
@@ -48,6 +53,12 @@ including the spectral search library, before reading or processing data.
 \examples{
 \dontrun{
 res <- process_sample("run.ms", "run.ch", sample_info("S1", density = 0.85))
+res <- process_sample(
+  "run.ms",
+  "run.ch",
+  sample_info("S1", density = 0.85),
+  report_path = "report.pdf"
+)
 write_excel_report(res)
 }
 

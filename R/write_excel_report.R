@@ -76,7 +76,7 @@ write_excel_report <- function(x, path = NULL) {
       q$unique_peaks,
       q$total_peaks,
       q$interpolated_peaks,
-      round(q$ms_fid_offset, 3)
+      sprintf("%.3f", q$ms_fid_offset)
     ),
     H = c(NA, NA, NA, NA, "min"),
     stringsAsFactors = FALSE
@@ -94,7 +94,13 @@ write_excel_report <- function(x, path = NULL) {
     cols = seq_len(ncol(tbl)),
     gridExpand = TRUE
   )
-  openxlsx::setColWidths(wb, s1, cols = seq_len(ncol(tbl)), widths = "auto")
+  openxlsx::setColWidths(
+    wb,
+    s1,
+    cols = 3:8,
+    widths = c(11, 14, 14, 11, 13, 14)
+  )
+  openxlsx::setColWidths(wb, s1, cols = c(1:2, 9:ncol(tbl)), widths = "auto")
 
   openxlsx::addWorksheet(wb, s2)
   head_block <- data.frame(

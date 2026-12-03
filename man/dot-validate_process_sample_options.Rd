@@ -10,12 +10,13 @@
   reference_peak,
   include_solvents,
   summarize,
+  report_path,
   verbose,
   call = rlang::caller_env()
 )
 }
 \arguments{
-\item{ri_cal, style, reference_peak, include_solvents, summarize, verbose}{Arguments passed to \code{\link[=process_sample]{process_sample()}}.}
+\item{ri_cal, style, reference_peak, include_solvents, summarize, report_path, verbose}{Arguments passed to \code{\link[=process_sample]{process_sample()}}.}
 
 \item{call}{Call environment for errors.}
 }

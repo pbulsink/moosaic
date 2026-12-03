@@ -99,14 +99,30 @@ library(moosaic)
 
 info <- sample_info("S1", density = 0.85)
 res <- process_sample(
-  ms_file    = "run.ms",
-  fid_file   = "run.ch",
-  info       = info,
-  ri_cal     = "ONSITE.CAL"
+  ms_file     = "run.ms",
+  fid_file    = "run.ch",
+  info        = info,
+  ri_cal      = "ONSITE.CAL",
+  report_path = "report.pdf" # also writes report.xlsx
 )
+res
+#> ── moosaic result (summarised) ──────────────────────────────────────────────
+#> Components:   981 (490 background)
+#> Windows:      490
+#> Identified:   410 of 491 analyte component(s); 110 with score >= 800
+#> Peaks:        491
+#> Quantified:   total 100 wt% (internal style)
+#> Reference:    w5_c1
+#> GC recovery:  99.98 wt% (total 99.98 wt%)
 total_compound_table(res)
 write_excel_report(res)
 ```
+
+When `report_path` is set, `process_sample()` writes the Excel and PDF
+reports to that path when the pipeline finishes; each writer substitutes
+its own extension, so `report.pdf` also produces `report.xlsx`. Reports
+can still be written later with `write_excel_report()` and
+`write_pdf_report()`.
 
 `sample_info()` collects the sample metadata (identifier, density, and
 any calibration information) used by quantification and the reports. An

@@ -65,7 +65,11 @@ info <- sample_info(
 res <- process_sample("./data.ms", "./fid.ch", info, ri_cal = "./ONSITE.CAL")
 ```
 
-`process_sample()` reads the two files, aligns the MS to the FID (the mass spectrometer sees each peak a few seconds late), deconvolves every detected FID window into pure components, searches the library for each one, and quantifies with the internal (Polyarc) style so the amounts total 100 wt% of the sample density. The result is a `moosaic_result`; everything downstream reads from it.
+`process_sample()` reads the two files, aligns the MS to the FID (the mass spectrometer sees each peak a few seconds late), deconvolves every detected FID window into pure components, searches the library for each one, and quantifies with the internal (Polyarc) style so the amounts total 100 wt% of the sample density. The result is a `moosaic_result`; everything downstream reads from it. Its print method summarises the furthest completed stage at a glance:
+
+```{r}
+res
+```
 
 ## Reading the results
 
@@ -92,6 +96,18 @@ sum(res$peaks$wt_pct)
 ## Reports
 
 `write_excel_report()` writes a two-sheet workbook -- a Total Compound Report (sample header plus the peak table above) and a Summary Report (family and element balances, QC numbers, footnotes); `write_pdf_report()` renders the bundled Quarto template with the same content minus the analyst-only columns. Pass an output path as shown, or let each function name the file from your project code and sample ID. Both packages are Suggests, so install openxlsx / quarto to produce these yourself.
+
+To have both reports written automatically when the pipeline finishes, give `process_sample()` a `report_path`; each writer substitutes its own extension, so `report.pdf` also produces `report.xlsx`:
+
+```{r, eval = FALSE}
+res <- process_sample(
+  "./data.ms",
+  "./fid.ch",
+  info,
+  ri_cal = "./ONSITE.CAL",
+  report_path = "report.pdf" # also writes report.xlsx
+)
+```
 
 ```{r}
 write_excel_report(res, "report.xlsx")

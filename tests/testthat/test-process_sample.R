@@ -264,6 +264,91 @@ test_that("process_sample() can skip the report summary", {
   expect_null(out$summary)
 })
 
+test_that("process_sample() writes pdf and xlsx reports to the report path", {
+  calls <- mock_pipeline()
+  withr::local_options(moosaic.library_path = list(tempdir()))
+  written <- list()
+  local_mocked_bindings(
+    write_pdf_report = \(x, path = NULL) {
+      written$pdf <<- c(written$pdf, path)
+      invisible(path)
+    },
+    write_excel_report = \(x, path = NULL) {
+      written$xlsx <<- c(written$xlsx, path)
+      invisible(path)
+    }
+  )
+  dest <- withr::local_tempfile(fileext = ".pdf")
+  out <- process_sample("a.ms", "a.ch", sample_info("S1"), report_path = dest)
+  base <- tools::file_path_sans_ext(dest)
+  expect_equal(written$pdf, paste0(base, ".pdf"))
+  expect_equal(written$xlsx, paste0(base, ".xlsx"))
+  expect_s3_class(out, "moosaic_result")
+  expect_false(is.null(out$summary))
+})
+
+test_that("process_sample() does not write reports when report_path is NULL", {
+  calls <- mock_pipeline()
+  withr::local_options(moosaic.library_path = list(tempdir()))
+  written <- 0L
+  local_mocked_bindings(
+    write_pdf_report = \(x, path = NULL) {
+      written <<- written + 1L
+      invisible(path)
+    },
+    write_excel_report = \(x, path = NULL) {
+      written <<- written + 1L
+      invisible(path)
+    }
+  )
+  process_sample("a.ms", "a.ch", sample_info("S1"))
+  expect_equal(written, 0L)
+})
+
+test_that("process_sample() rejects an invalid report_path before reading files", {
+  calls <- mock_pipeline()
+  withr::local_options(moosaic.library_path = list(tempdir()))
+  for (path in list(1, c("a.pdf", "b.pdf"), NA_character_)) {
+    expect_error(
+      process_sample(
+        "a.ms",
+        "a.ch",
+        sample_info("S1"),
+        report_path = path
+      ),
+      class = "moosaic-error-bad_argument"
+    )
+  }
+  expect_length(calls(), 0L)
+})
+
+test_that("process_sample() writes reports when summarize is FALSE", {
+  calls <- mock_pipeline()
+  withr::local_options(moosaic.library_path = list(tempdir()))
+  written <- list()
+  local_mocked_bindings(
+    write_pdf_report = \(x, path = NULL) {
+      written$pdf <<- c(written$pdf, path)
+      invisible(path)
+    },
+    write_excel_report = \(x, path = NULL) {
+      written$xlsx <<- c(written$xlsx, path)
+      invisible(path)
+    }
+  )
+  dest <- withr::local_tempfile(fileext = ".pdf")
+  out <- process_sample(
+    "a.ms",
+    "a.ch",
+    sample_info("S1"),
+    summarize = FALSE,
+    report_path = dest
+  )
+  expect_null(out$summary)
+  expect_length(written$pdf, 1L)
+  expect_length(written$xlsx, 1L)
+})
+
 test_that("process_sample() reports a passing FID baseline succinctly", {
   calls <- mock_pipeline()
   withr::local_options(moosaic.library_path = list(tempdir()))

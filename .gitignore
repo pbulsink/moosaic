@@ -12,3 +12,7 @@ dev/26241-01 PHENOLS.FIN
 dev/26241-01 PHENOLS.RES
 tests/testthat/_problems/
 tests/testthat/testthat-problems.rds
+test-report.pdf
+processed_data_20261202.RDS
+.posit/assistant/plans/SPEC.md
+dev/ms_acquisition_tests.md

@@ -11,8 +11,11 @@ total_compound_table(x)
 }
 \value{
 A tibble with one row per peak and columns \verb{Peak No.},
-\verb{Compound Name}, \verb{Retention Time} (text, minutes), \verb{Compound Formula},
-\verb{Compound Molar Mass}, \code{Area (FID)}, \code{Amount (ug/mL)},
+\verb{Compound Name}, \verb{Retention Time} (text, minutes, 3 decimal places),
+\verb{Compound Formula}, \verb{Compound Molar Mass} (text, 1 decimal place),
+\code{Area (FID)} (text, 3
+significant figures with at most 3 decimals), \code{Amount (ug/mL)} (text,
+same format),
 \verb{Target or Relative}, \verb{MS Match Score}, \code{Area (MS)}, \verb{FID/MS Ratio},
 \verb{Rank Confidence}, \verb{RI Delta} (observed minus library) and \verb{Final Score}
 (match factor less RI and element penalties). Scores are \code{NA} for

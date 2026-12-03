@@ -3,8 +3,8 @@ title: "GC-MS/FID Report"
 format:
   pdf:
     papersize: letter
-    geometry: margin=0.6in
-    fontsize: 9pt
+    geometry: margin=0.6in,footskip=24pt
+    fontsize: 10pt
 params:
   result_rds: ""
 execute:
@@ -14,6 +14,7 @@ execute:
 
 ```{r setup}
 library(knitr)
+library(kableExtra)
 result <- readRDS(params$result_rds)
 info <- result$quant$info
 s <- result$summary
@@ -43,12 +44,32 @@ kable(data.frame(
 ```
 
 ```{r peaks}
+#| results: asis
 # Analyst-facing QC columns are omitted from the client PDF.
 tbl <- moosaic::total_compound_table(result)
 qc_cols <- c("MS Match Score", "Area (MS)", "FID/MS Ratio",
              "Rank Confidence", "RI Delta", "Final Score")
-kable(tbl[, !names(tbl) %in% qc_cols], booktabs = TRUE, longtable = TRUE,
-      digits = 3)
+tbl <- tbl[, !names(tbl) %in% qc_cols]
+# Subscript the formula numbers; escape = FALSE so the LaTeX \textsubscript
+# passes through (formulas contain no other special characters).
+tbl$`Compound Formula` <- gsub(
+  "([0-9]+)", "\\\\textsubscript{\\1}", tbl$`Compound Formula`
+)
+# format = "latex" + results: asis makes kable emit a raw LaTeX block so
+# pandoc passes \textsubscript through untouched (with the default markdown
+# table output, pandoc escapes the backslashes to \textbackslash{}).
+kable(tbl, format = "latex", booktabs = TRUE, longtable = TRUE, escape = FALSE,
+      col.names = c("Peak No.", "Compound Name", "RT",
+                    "Formula", "Molar Mass", "Area (FID)",
+                    "Amount (µg/mL)", "Target or Relative"),
+      align = c("l", "l", "r", "l", "r", "r", "r", "l"),
+      format.args = list(drop0trailing = FALSE)) |>
+  # Fixed widths keep long names wrapping and the table inside the 15.7 cm
+  # text width (0.6in margins on letter at 9pt).
+  kableExtra::column_spec(
+    column = 1:8,
+    width = c("1.1cm", "3.9cm", "1.5cm", "1.7cm", "1.9cm", "1.6cm", "1.8cm", "1.9cm")
+  )
 ```
 
 \newpage

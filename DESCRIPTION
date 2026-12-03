@@ -17,6 +17,7 @@ Imports:
     stats,
     chromConverter
 Suggests:
+    kableExtra,
     knitr,
     mspepsearchr,
     quarto,

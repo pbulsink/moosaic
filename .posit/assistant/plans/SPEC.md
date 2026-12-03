@@ -589,7 +589,7 @@ Data copied from fidms: `atomic_weights`, `calibration_targets`, `calibration_po
 | `total_compound_table.R` | `total_compound_table(x)` | yes — adds `area_ms`, `fid_ms_ratio`, `rank_confidence`, `ri_delta`, `final_score` |
 | `write_excel_report.R` | `write_excel_report(x, path = NULL)` | yes |
 | `write_pdf_report.R` | `write_pdf_report(x, path = NULL)` | yes |
-| `process_sample.R` | `process_sample(ms_file, fid_file, info, ...)` | yes |
+| `process_sample.R` | `process_sample(ms_file, fid_file, info, ..., report_path = NULL)` | yes |
 
 **Unit tests:** sheet names/column counts exact; temp file written; PDF `skip_if_not_installed("quarto")`.
 
@@ -656,6 +656,7 @@ Each step: unit tests → implement → stage tests → challenge tests → cove
 | Localized deconvolution | Bound ownership cores by 0.5 min and four FID apexes by default, with padded fit context and deterministic half-open apex ownership. This removes the whole-region rank ceiling without raising the per-fit rank cap. Validate counts and spectra on crowded synthetic runs; real-data component recovery remains a separate challenge. |
 | Identification progress | Preserve batched searching; optional verbose progress advances after the library call and during annotation, not within the search backend. |
 | Print methods & stage tracking | One adaptive `print()` per class (`gcms_fid_exp`, `moosaic_result`, `moosaic_sample`); a `stage` attribute set by each pipeline stage (with a content-based fallback for `moosaic_result`) drives the header. `process_sample()` verbose messages give a one-line baseline verdict (full offset/slope/curvature/noise detail only on failure) and an identification count/quality breakdown. |
+| Automated reports | `process_sample()` takes `report_path = NULL`; when set, it calls `write_pdf_report()` and `write_excel_report()` on the finished result, each writing to `report_path` with its own extension (`tools::file_path_sans_ext()` + `.pdf`/`.xlsx`). Validated by `.check_report_path()` in `.validate_process_sample_options()`, so a bad path aborts before any data is read. |
 
 ## 20. Later extensions
 
