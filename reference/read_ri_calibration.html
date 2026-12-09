@@ -51,19 +51,25 @@
 
 <dl><dt id="arg-path">path<a class="anchor" aria-label="anchor" href="#arg-path"></a></dt>
 <dd><p>Path to a whitespace-delimited <code>.CAL</code> file with no header and
-one reference compound per line: <code>rt RI col3 col4 name</code>. The name may
-contain spaces.</p></dd>
+one reference compound per line: <code>rt RI col3 col4 name</code> (the name may
+contain spaces), or to a <code>.csv</code> export with <code>Time</code>, <code>RI</code> and <code>Type</code>
+columns.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A tibble with <code>rt</code>, <code>ri</code>, <code>col3</code>, <code>col4</code> (numeric) and <code>name</code>.</p>
+    <p>A tibble with <code>rt</code>, <code>ri</code> (numeric) and <code>name</code>; <code>.CAL</code> files also
+carry the numeric <code>col3</code> and <code>col4</code> columns.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Blank lines are ignored. Aborts if the file is missing, a field
-is not numeric (the message names the line), there are fewer than two
-references, or <code>rt</code> or <code>ri</code> is not strictly increasing.</p>
+    <p>The format is chosen by file extension: <code>.csv</code> files are parsed
+by the CSV reader, anything else as a ChemStation <code>.CAL</code> file. Blank
+lines are ignored in the <code>.CAL</code> format. Aborts if the file is missing, a
+field is not numeric, or there are fewer than two references. The <code>.CAL</code>
+format additionally requires <code>rt</code> and <code>ri</code> to be strictly increasing;
+the CSV format may mix an alkane ladder with named targets and is sorted
+by retention time.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

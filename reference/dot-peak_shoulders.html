@@ -75,7 +75,7 @@
 
 <dt id="arg-depth-frac">depth_frac<a class="anchor" aria-label="anchor" href="#arg-depth-frac"></a></dt>
 <dd><p>Numeric; a second-derivative dip must have a prominence
-of at least this fraction of the apex's second-derivative depth.</p></dd>
+of at least this fraction of the second-derivative depth at the apex.</p></dd>
 
 
 <dt id="arg-width-frac">width_frac<a class="anchor" aria-label="anchor" href="#arg-width-frac"></a></dt>
@@ -118,7 +118,10 @@ sign, so a small component on the flank of a larger peak, where the
 second derivative is positive, is still found. On synthetic Gaussians at
 moderate noise, a 10% component 3 sigma from the apex is reliably found;
 5% components, or components 2.5 sigma or less away, generally are not:
-their dips are no larger than noise dips.</p>
+their dips are no larger than noise dips. At 2 sigma separation even a 10%
+component produces no local minimum in the second derivative (the main
+peak's curvature is still monotone decreasing there), so it is not
+detectable by this method.</p>
 <p>The noise gate slides with distance from the apex. Peak sigma is
 estimated from the full width at half maximum (FWHM / 2.355) of <code>y</code>. A dip
 <code>d</code> sigmas from the apex must reach

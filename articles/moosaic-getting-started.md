@@ -126,7 +126,21 @@ sees each peak a few seconds late), deconvolves every detected FID
 window into pure components, searches the library for each one, and
 quantifies with the internal (Polyarc) style so the amounts total 100
 wt% of the sample density. The result is a `moosaic_result`; everything
-downstream reads from it.
+downstream reads from it. Its print method summarises the furthest
+completed stage at a glance:
+
+``` r
+
+res
+#> ── moosaic result (summarised) ──────────────────────────────────────────────
+#> Components:   981 (490 background)
+#> Windows:      490
+#> Identified:   410 of 491 analyte component(s); 110 with score >= 800
+#> Peaks:        491
+#> Quantified:   total 100 wt% (internal style)
+#> Reference:    w5_c1
+#> GC recovery:  99.98 wt% (total 99.98 wt%)
+```
 
 ## Reading the results
 
@@ -188,6 +202,23 @@ renders the bundled Quarto template with the same content minus the
 analyst-only columns. Pass an output path as shown, or let each function
 name the file from your project code and sample ID. Both packages are
 Suggests, so install openxlsx / quarto to produce these yourself.
+
+To have both reports written automatically when the pipeline finishes,
+give
+[`process_sample()`](https://pbulsink.github.io/moosaic/reference/process_sample.md)
+a `report_path`; each writer substitutes its own extension, so
+`report.pdf` also produces `report.xlsx`:
+
+``` r
+
+res <- process_sample(
+  "./data.ms",
+  "./fid.ch",
+  info,
+  ri_cal = "./ONSITE.CAL",
+  report_path = "report.pdf" # also writes report.xlsx
+)
+```
 
 ``` r
 

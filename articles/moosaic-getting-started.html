@@ -186,7 +186,18 @@ the FID (the mass spectrometer sees each peak a few seconds late),
 deconvolves every detected FID window into pure components, searches the
 library for each one, and quantifies with the internal (Polyarc) style
 so the amounts total 100 wt% of the sample density. The result is a
-<code>moosaic_result</code>; everything downstream reads from it.</p>
+<code>moosaic_result</code>; everything downstream reads from it. Its
+print method summarises the furthest completed stage at a glance:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">res</span></span>
+<span><span class="co">#&gt; ── moosaic result (summarised) ──────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Components:   981 (490 background)</span></span>
+<span><span class="co">#&gt; Windows:      490</span></span>
+<span><span class="co">#&gt; Identified:   410 of 491 analyte component(s); 110 with score &gt;= 800</span></span>
+<span><span class="co">#&gt; Peaks:        491</span></span>
+<span><span class="co">#&gt; Quantified:   total 100 wt% (internal style)</span></span>
+<span><span class="co">#&gt; Reference:    w5_c1</span></span>
+<span><span class="co">#&gt; GC recovery:  99.98 wt% (total 99.98 wt%)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="reading-the-results">Reading the results<a class="anchor" aria-label="anchor" href="#reading-the-results"></a>
@@ -201,7 +212,7 @@ and <code>Final Score</code> are the library match factor on its 0–1000
 scale with and without the RI and element penalties applied. Peaks that
 were not identified have <code>NA</code> scores and an interpolated
 formula.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/total_compound_table.html">total_compound_table</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Error:</span></span>
 <span><span class="co">#&gt; ! object 'res' not found</span></span>
@@ -214,7 +225,7 @@ pure component the ALS fit found in each window: fitted areas, the
 near 1 mean the component’s profile and spectrum reconstruct that window
 well. This is where you would go to inspect a suspicious
 deconvolution.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/components_to_tibble.html">components_to_tibble</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Error:</span></span>
 <span><span class="co">#&gt; ! object 'res' not found</span></span>
@@ -223,7 +234,7 @@ deconvolution.</p>
 <span><span class="co">#&gt; ! object 'comp' not found</span></span></code></pre></div>
 <p>With internal quantification the peak amounts normalise to a total of
 100 wt%:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">peaks</span><span class="op">$</span><span class="va">wt_pct</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Error:</span></span>
 <span><span class="co">#&gt; ! object 'res' not found</span></span></code></pre></div>
@@ -239,7 +250,19 @@ the same content minus the analyst-only columns. Pass an output path as
 shown, or let each function name the file from your project code and
 sample ID. Both packages are Suggests, so install openxlsx / quarto to
 produce these yourself.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p>To have both reports written automatically when the pipeline
+finishes, give <code><a href="../reference/process_sample.html">process_sample()</a></code> a <code>report_path</code>;
+each writer substitutes its own extension, so <code>report.pdf</code>
+also produces <code>report.xlsx</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/process_sample.html">process_sample</a></span><span class="op">(</span></span>
+<span>  <span class="st">"./data.ms"</span>,</span>
+<span>  <span class="st">"./fid.ch"</span>,</span>
+<span>  <span class="va">info</span>,</span>
+<span>  ri_cal <span class="op">=</span> <span class="st">"./ONSITE.CAL"</span>,</span>
+<span>  report_path <span class="op">=</span> <span class="st">"report.pdf"</span> <span class="co"># also writes report.xlsx</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/write_excel_report.html">write_excel_report</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"report.xlsx"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Loading required namespace: openxlsx</span></span>
 <span><span class="co">#&gt; Error:</span></span>

@@ -231,7 +231,11 @@
 <li>
 <code>read_experiment.R</code> - read a GC-FID/MS experiment from ChemStation files [export]</li>
 <li>
-<code>read_ri_calibration.R</code> - read an RI calibration file [export]</li>
+<code>read_calibration_table.R</code> - read a wide response calibration CSV into targets/points [export]</li>
+<li>
+<code>read_ri_cal_csv.R</code> - parse a CSV-format RI calibration (Time/RI/Type)</li>
+<li>
+<code>read_ri_calibration.R</code> - read an RI calibration file (.CAL or .csv) [export]</li>
 <li>
 <code>recovery_excluded.R</code> - names excluded from GC recovery</li>
 <li>
@@ -269,6 +273,8 @@
 <li>
 <code>specify_library.R</code> - specify library paths for spectral searching [export]</li>
 <li>
+<code>specify_calibration_table.R</code> - specify a response calibration table [export]</li>
+<li>
 <code>specify_ri_calibration.R</code> - specify RI calibration file [export]</li>
 <li>
 <code>specify_search_params.R</code> - specify search parameters [export]</li>
@@ -289,6 +295,8 @@
 </li>
 <li>
 <code>total_compound_table.R</code> - total compound table [export]</li>
+<li>
+<code>validate_calibration_table.R</code> - validate a calibration table object</li>
 <li>
 <code>validate_gcms_fid_exp.R</code> - validate a gcms_fid_exp object</li>
 <li>
@@ -609,8 +617,14 @@
 </tr><tr><td><code>read_experiment.R</code></td>
 <td>Read ChemStation <code>.ms</code>/<code>.ch</code> files via chromConverter into a gcms_fid_exp</td>
 <td><code><a href="reference/read_experiment.html">read_experiment()</a></code></td>
+</tr><tr><td><code>read_calibration_table.R</code></td>
+<td>Read a wide response calibration CSV into targets/points</td>
+<td><code><a href="reference/read_calibration_table.html">read_calibration_table()</a></code></td>
+</tr><tr><td><code>read_ri_cal_csv.R</code></td>
+<td>Parse a CSV-format RI calibration (Time/RI/Type)</td>
+<td><code><a href="reference/dot-read_ri_cal_csv.html">.read_ri_cal_csv()</a></code></td>
 </tr><tr><td><code>read_ri_calibration.R</code></td>
-<td>Parse a whitespace-delimited RI calibration (<code>.CAL</code>) file</td>
+<td>Read an RI calibration file (<code>.CAL</code> or <code>.csv</code>)</td>
 <td><code><a href="reference/read_ri_calibration.html">read_ri_calibration()</a></code></td>
 </tr><tr><td><code>recovery_excluded.R</code></td>
 <td>Names excluded from GC recovery calculations</td>
@@ -670,6 +684,9 @@
 </tr><tr><td><code>specify_library.R</code></td>
 <td>Store NIST-format library paths (list) after existence checks</td>
 <td><code><a href="reference/specify_library.html">specify_library()</a></code></td>
+</tr><tr><td><code>specify_calibration_table.R</code></td>
+<td>Store a parsed response calibration table after validation</td>
+<td><code><a href="reference/specify_calibration_table.html">specify_calibration_table()</a></code></td>
 </tr><tr><td><code>specify_ri_calibration.R</code></td>
 <td>Store the RI calibration path after parse validation</td>
 <td><code><a href="reference/specify_ri_calibration.html">specify_ri_calibration()</a></code></td>
@@ -703,6 +720,9 @@
 </tr><tr><td><code>total_compound_table.R</code></td>
 <td>Total compound table with areas, ratios, scores</td>
 <td><code><a href="reference/total_compound_table.html">total_compound_table()</a></code></td>
+</tr><tr><td><code>validate_calibration_table.R</code></td>
+<td>Validate a calibration table object</td>
+<td><code><a href="reference/dot-validate_cal_table.html">.validate_cal_table()</a></code></td>
 </tr><tr><td><code>validate_gcms_fid_exp.R</code></td>
 <td>Validate gcms_fid_exp structure (rt order, lengths, types)</td>
 <td><code><a href="reference/dot-validate_gcms_fid_exp.html">.validate_gcms_fid_exp()</a></code></td>

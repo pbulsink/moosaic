@@ -9,8 +9,10 @@ Validate process_sample() arguments and processing options
   ri_cal,
   style,
   reference_peak,
+  cal_table,
   include_solvents,
   summarize,
+  report_path,
   verbose,
   call = rlang::caller_env()
 )
@@ -18,7 +20,8 @@ Validate process_sample() arguments and processing options
 
 ## Arguments
 
-- ri_cal, style, reference_peak, include_solvents, summarize, verbose:
+- ri_cal, style, reference_peak, cal_table, include_solvents, summarize,
+  report_path, verbose:
 
   Arguments passed to
   [`process_sample()`](https://pbulsink.github.io/moosaic/reference/process_sample.md).

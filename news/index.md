@@ -2,6 +2,10 @@
 
 ## moosaic 0.0.0.9000
 
+- [`process_sample()`](https://pbulsink.github.io/moosaic/reference/process_sample.md)
+  gains a `report_path` argument; when set, it writes the PDF and Excel
+  reports to that path (each writer substitutes its own extension) once
+  quantification and summarisation finish.
 - New [`print()`](https://rdrr.io/r/base/print.html) methods for
   `gcms_fid_exp`, `moosaic_result` and `moosaic_sample`. Each stage
   function now stamps a `stage` attribute so a single adaptive

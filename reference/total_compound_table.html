@@ -56,8 +56,11 @@
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A tibble with one row per peak and columns <code>Peak No.</code>,
-<code>Compound Name</code>, <code>Retention Time</code> (text, minutes), <code>Compound Formula</code>,
-<code>Compound Molar Mass</code>, <code>Area (FID)</code>, <code>Amount (ug/mL)</code>,
+<code>Compound Name</code>, <code>Retention Time</code> (text, minutes, 3 decimal places),
+<code>Compound Formula</code>, <code>Compound Molar Mass</code> (text, 1 decimal place),
+<code>Area (FID)</code> (text, 3
+significant figures with at most 3 decimals), <code>Amount (ug/mL)</code> (text,
+same format),
 <code>Target or Relative</code>, <code>MS Match Score</code>, <code>Area (MS)</code>, <code>FID/MS Ratio</code>,
 <code>Rank Confidence</code>, <code>RI Delta</code> (observed minus library) and <code>Final Score</code>
 (match factor less RI and element penalties). Scores are <code>NA</code> for

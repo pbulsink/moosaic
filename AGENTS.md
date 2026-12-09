@@ -147,7 +147,11 @@ any stage.
 - `rank_svd.R` - rank estimate from cumulative explained variance
 - `read_experiment.R` - read a GC-FID/MS experiment from ChemStation
   files \[export\]
-- `read_ri_calibration.R` - read an RI calibration file \[export\]
+- `read_calibration_table.R` - read a wide response calibration CSV into
+  targets/points \[export\]
+- `read_ri_cal_csv.R` - parse a CSV-format RI calibration (Time/RI/Type)
+- `read_ri_calibration.R` - read an RI calibration file (.CAL or .csv)
+  \[export\]
 - `recovery_excluded.R` - names excluded from GC recovery
 - `reference_peak_ok.R` - which peaks can act as the internal reference
 - `report_path.R` - default report file name and path check
@@ -179,6 +183,8 @@ any stage.
   penalties \[export\]
 - `specify_library.R` - specify library paths for spectral searching
   \[export\]
+- `specify_calibration_table.R` - specify a response calibration table
+  \[export\]
 - `specify_ri_calibration.R` - specify RI calibration file \[export\]
 - `specify_search_params.R` - specify search parameters \[export\]
 - `standardize_fid.R` - standardize FID data to internal structure
@@ -193,6 +199,7 @@ any stage.
 - `to_als_input.R` - build the argument list for
   [`ALS::als()`](https://rdrr.io/pkg/ALS/man/als.html)
 - `total_compound_table.R` - total compound table \[export\]
+- `validate_calibration_table.R` - validate a calibration table object
 - `validate_gcms_fid_exp.R` - validate a gcms_fid_exp object
 - `write_excel_report.R` - write the Excel report (openxlsx) \[export\]
 - `write_msp.R` - write components to an MSP file \[export\]
@@ -344,7 +351,9 @@ for search/MSP output.
 | `rank_pa.R` | Rank estimate by parallel analysis with column permutations | [`.rank_pa()`](https://pbulsink.github.io/moosaic/reference/dot-rank_pa.md) |
 | `rank_svd.R` | Rank estimate from cumulative explained variance of SVD | [`.rank_svd()`](https://pbulsink.github.io/moosaic/reference/dot-rank_svd.md) |
 | `read_experiment.R` | Read ChemStation `.ms`/`.ch` files via chromConverter into a gcms_fid_exp | [`read_experiment()`](https://pbulsink.github.io/moosaic/reference/read_experiment.md) |
-| `read_ri_calibration.R` | Parse a whitespace-delimited RI calibration (`.CAL`) file | [`read_ri_calibration()`](https://pbulsink.github.io/moosaic/reference/read_ri_calibration.md) |
+| `read_calibration_table.R` | Read a wide response calibration CSV into targets/points | [`read_calibration_table()`](https://pbulsink.github.io/moosaic/reference/read_calibration_table.md) |
+| `read_ri_cal_csv.R` | Parse a CSV-format RI calibration (Time/RI/Type) | [`.read_ri_cal_csv()`](https://pbulsink.github.io/moosaic/reference/dot-read_ri_cal_csv.md) |
+| `read_ri_calibration.R` | Read an RI calibration file (`.CAL` or `.csv`) | [`read_ri_calibration()`](https://pbulsink.github.io/moosaic/reference/read_ri_calibration.md) |
 | `recovery_excluded.R` | Names excluded from GC recovery calculations | [`.recovery_excluded()`](https://pbulsink.github.io/moosaic/reference/dot-recovery_excluded.md) |
 | `reference_peak_ok.R` | Which peaks can act as the internal reference peak | [`.reference_peak_ok()`](https://pbulsink.github.io/moosaic/reference/dot-reference_peak_ok.md) |
 | `report_path.R` | Default report file name and path validation | [`.report_path()`](https://pbulsink.github.io/moosaic/reference/dot-report_path.md), [`.check_report_path()`](https://pbulsink.github.io/moosaic/reference/dot-report_path.md) |
@@ -363,6 +372,7 @@ for search/MSP output.
 | `smooth_signal.R` | Savitzky-Golay smoothing of a signal | [`.smooth_signal()`](https://pbulsink.github.io/moosaic/reference/dot-smooth_signal.md) |
 | `specify_identification_penalties.R` | Configure RI grace, per-unit penalty, element penalties, allowed elements | [`specify_identification_penalties()`](https://pbulsink.github.io/moosaic/reference/specify_identification_penalties.md) |
 | `specify_library.R` | Store NIST-format library paths (list) after existence checks | [`specify_library()`](https://pbulsink.github.io/moosaic/reference/specify_library.md) |
+| `specify_calibration_table.R` | Store a parsed response calibration table after validation | [`specify_calibration_table()`](https://pbulsink.github.io/moosaic/reference/specify_calibration_table.md) |
 | `specify_ri_calibration.R` | Store the RI calibration path after parse validation | [`specify_ri_calibration()`](https://pbulsink.github.io/moosaic/reference/specify_ri_calibration.md) |
 | `specify_search_params.R` | Configure search function type, hits, threads, RI column type, min match factor | [`specify_search_params()`](https://pbulsink.github.io/moosaic/reference/specify_search_params.md) |
 | `standardize_fid.R` | Standardize raw FID data to the internal structure | [`.standardize_fid()`](https://pbulsink.github.io/moosaic/reference/dot-standardize_fid.md) |
@@ -373,6 +383,7 @@ for search/MSP output.
 | `summary_notes.R` | Report footnotes (element and method notes) | [`.summary_notes()`](https://pbulsink.github.io/moosaic/reference/dot-summary_notes.md), [`.element_note()`](https://pbulsink.github.io/moosaic/reference/dot-summary_notes.md) |
 | `to_als_input.R` | Build the CList/PsiList/S/x/x2 argument list for [`ALS::als()`](https://rdrr.io/pkg/ALS/man/als.html) | [`.to_als_input()`](https://pbulsink.github.io/moosaic/reference/dot-to_als_input.md) |
 | `total_compound_table.R` | Total compound table with areas, ratios, scores | [`total_compound_table()`](https://pbulsink.github.io/moosaic/reference/total_compound_table.md) |
+| `validate_calibration_table.R` | Validate a calibration table object | [`.validate_cal_table()`](https://pbulsink.github.io/moosaic/reference/dot-validate_cal_table.md) |
 | `validate_gcms_fid_exp.R` | Validate gcms_fid_exp structure (rt order, lengths, types) | [`.validate_gcms_fid_exp()`](https://pbulsink.github.io/moosaic/reference/dot-validate_gcms_fid_exp.md) |
 | `write_excel_report.R` | Write the multi-sheet Excel report via openxlsx | [`write_excel_report()`](https://pbulsink.github.io/moosaic/reference/write_excel_report.md) |
 | `write_msp.R` | Write components to an MSP file (intensities max 999) | [`write_msp()`](https://pbulsink.github.io/moosaic/reference/write_msp.md) |

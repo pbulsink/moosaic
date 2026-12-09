@@ -29,7 +29,13 @@ process_window(window, exp)
 ## Value
 
 A list of `moosaic_component` objects. A flat background component is
-added last when `moosaic.background_component` is `TRUE`.
+added last when `moosaic.background_component` is `TRUE`. Windows too
+degenerate to fit yield an empty list instead of an error: no MS signal
+inside the `moosaic.mz_min`/`moosaic.mz_max` range (message of class
+`no_signal`), or fewer scans or m/z columns than the rank the fit needs
+(class `degenerate_window`;
+[`ALS::als()`](https://rdrr.io/pkg/ALS/man/als.html) cannot handle the
+exact-zero residuals such fits produce).
 
 ## Details
 

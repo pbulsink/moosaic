@@ -89,11 +89,14 @@
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-rank_pa.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-rank_pfr.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-rank_svd.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/dot-read_ri_cal_csv.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-recovery_excluded.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-reference_peak_ok.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/dot-report_format_num.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-report_path.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-require_quantified.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-resample_fid_to_scans.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/dot-resolve_analyst.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-ri_penalty.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-run_als.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-run_mspepsearch.html</loc></url>
@@ -109,6 +112,7 @@
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-suggest_reference_peak.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-summary_notes.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-to_als_input.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/dot-validate_cal_table.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-validate_gcms_fid_exp.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-validate_process_sample_options.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/estimate_rank.html</loc></url>
@@ -126,11 +130,13 @@
 <url><loc>https://pbulsink.github.io/moosaic/reference/process_sample.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/process_window.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/quantify.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/read_calibration_table.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/read_experiment.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/read_ri_calibration.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/reset_moosaic_options.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/sample_info.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/set_moosaic_options.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/specify_calibration_table.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/specify_identification_penalties.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/specify_library.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/specify_ri_calibration.html</loc></url>

@@ -9,7 +9,7 @@ sample_info(
   sample_id,
   sample_name = "",
   project_code = "",
-  analyst = "",
+  analyst = NULL,
   density = 1,
   methanol_wt_pct = 0,
   water_wt_pct = 0,
@@ -30,7 +30,8 @@ sample_info(
 
 - analyst:
 
-  Character vector of analysts; joined with `"/"`.
+  Character vector of analysts; joined with `"/"`. When missing, empty,
+  or `""`, defaults to the current system user name.
 
 - density:
 
@@ -63,5 +64,5 @@ sample_info("S1", density = 0.85, analyst = c("A", "B"))
 #> Dilution:     1
 #> Methanol:     0 wt%
 #> Water:        0 wt%
-#> Report date:  2026-11-30
+#> Report date:  2026-12-09
 ```

@@ -38,6 +38,8 @@
   : Deconvolve one window
 - [`quantify()`](https://pbulsink.github.io/moosaic/reference/quantify.md)
   : Quantify identified components (Polyarc)
+- [`read_calibration_table()`](https://pbulsink.github.io/moosaic/reference/read_calibration_table.md)
+  : Read a response calibration table
 - [`read_experiment()`](https://pbulsink.github.io/moosaic/reference/read_experiment.md)
   : Read a GC-FID/MS experiment from ChemStation files
 - [`read_ri_calibration()`](https://pbulsink.github.io/moosaic/reference/read_ri_calibration.md)
@@ -48,6 +50,8 @@
   : Sample metadata for quantification and reports
 - [`set_moosaic_options()`](https://pbulsink.github.io/moosaic/reference/set_moosaic_options.md)
   : Set moosaic options
+- [`specify_calibration_table()`](https://pbulsink.github.io/moosaic/reference/specify_calibration_table.md)
+  : Specify a response calibration table
 - [`specify_identification_penalties()`](https://pbulsink.github.io/moosaic/reference/specify_identification_penalties.md)
   : Specify identification penalties
 - [`specify_library()`](https://pbulsink.github.io/moosaic/reference/specify_library.md)

@@ -46,7 +46,7 @@
 <span>  <span class="va">sample_id</span>,</span>
 <span>  sample_name <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  project_code <span class="op">=</span> <span class="st">""</span>,</span>
-<span>  analyst <span class="op">=</span> <span class="st">""</span>,</span>
+<span>  analyst <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  density <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  methanol_wt_pct <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  water_wt_pct <span class="op">=</span> <span class="fl">0</span>,</span>
@@ -68,7 +68,8 @@
 
 
 <dt id="arg-analyst">analyst<a class="anchor" aria-label="anchor" href="#arg-analyst"></a></dt>
-<dd><p>Character vector of analysts; joined with <code>"/"</code>.</p></dd>
+<dd><p>Character vector of analysts; joined with <code>"/"</code>. When
+missing, empty, or <code>""</code>, defaults to the current system user name.</p></dd>
 
 
 <dt id="arg-density">density<a class="anchor" aria-label="anchor" href="#arg-density"></a></dt>
@@ -105,7 +106,7 @@ arguments.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Dilution:     1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Methanol:     0 wt%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Water:        0 wt%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Report date:  2026-11-30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Report date:  2026-12-09</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

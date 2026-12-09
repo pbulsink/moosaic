@@ -18,12 +18,13 @@ total_compound_table(x)
 ## Value
 
 A tibble with one row per peak and columns `Peak No.`, `Compound Name`,
-`Retention Time` (text, minutes), `Compound Formula`,
-`Compound Molar Mass`, `Area (FID)`, `Amount (ug/mL)`,
-`Target or Relative`, `MS Match Score`, `Area (MS)`, `FID/MS Ratio`,
-`Rank Confidence`, `RI Delta` (observed minus library) and `Final Score`
-(match factor less RI and element penalties). Scores are `NA` for
-unidentified peaks.
+`Retention Time` (text, minutes, 3 decimal places), `Compound Formula`,
+`Compound Molar Mass` (text, 1 decimal place), `Area (FID)` (text, 3
+significant figures with at most 3 decimals), `Amount (ug/mL)` (text,
+same format), `Target or Relative`, `MS Match Score`, `Area (MS)`,
+`FID/MS Ratio`, `Rank Confidence`, `RI Delta` (observed minus library)
+and `Final Score` (match factor less RI and element penalties). Scores
+are `NA` for unidentified peaks.
 
 ## Examples
 

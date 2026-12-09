@@ -153,4 +153,7 @@ A named list of defaults (not assigned to
 #> $moosaic.quant_style
 #> [1] "internal"
 #> 
+#> $moosaic.calibration_table
+#> NULL
+#> 
 ```

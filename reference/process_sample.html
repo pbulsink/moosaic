@@ -55,8 +55,10 @@ FID baseline check, <code><a href="deconvolve_run.html">deconvolve_run()</a></co
 <span>  ri_cal <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  style <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  reference_peak <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cal_table <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  include_solvents <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  summarize <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  report_path <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -75,16 +77,25 @@ files.</p></dd>
 
 
 <dt id="arg-ri-cal">ri_cal<a class="anchor" aria-label="anchor" href="#arg-ri-cal"></a></dt>
-<dd><p>RI calibration; see <code><a href="identify_components.html">identify_components()</a></code>.</p></dd>
+<dd><p>RI calibration; see <code><a href="identify_components.html">identify_components()</a></code>. <code>NULL</code> searches
+without retention indices.</p></dd>
 
 
-<dt id="arg-style-reference-peak">style, reference_peak<a class="anchor" aria-label="anchor" href="#arg-style-reference-peak"></a></dt>
-<dd><p>Quantification options; see <code><a href="quantify.html">quantify()</a></code>.</p></dd>
+<dt id="arg-style-reference-peak-cal-table">style, reference_peak, cal_table<a class="anchor" aria-label="anchor" href="#arg-style-reference-peak-cal-table"></a></dt>
+<dd><p>Quantification options; see
+<code><a href="quantify.html">quantify()</a></code>. <code>cal_table</code> (from <code><a href="read_calibration_table.html">read_calibration_table()</a></code>) switches the
+default quantification to compound-type-matched external curves.</p></dd>
 
 
 <dt id="arg-include-solvents-summarize">include_solvents, summarize<a class="anchor" aria-label="anchor" href="#arg-include-solvents-summarize"></a></dt>
 <dd><p>Whether to include solvent peaks in the
 summary, and whether to run <code><a href="summarize_report.html">summarize_report()</a></code> at all.</p></dd>
+
+
+<dt id="arg-report-path">report_path<a class="anchor" aria-label="anchor" href="#arg-report-path"></a></dt>
+<dd><p>Output path for the automated reports; <code>NULL</code> (default)
+writes nothing. When a path is given, <code><a href="write_pdf_report.html">write_pdf_report()</a></code> and
+<code><a href="write_excel_report.html">write_excel_report()</a></code> each write to it with their extension applied.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
@@ -107,6 +118,12 @@ including the spectral search library, before reading or processing data.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">process_sample</span><span class="op">(</span><span class="st">"run.ms"</span>, <span class="st">"run.ch"</span>, <span class="fu"><a href="sample_info.html">sample_info</a></span><span class="op">(</span><span class="st">"S1"</span>, density <span class="op">=</span> <span class="fl">0.85</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">process_sample</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="st">"run.ms"</span>,</span></span>
+<span class="r-in"><span>  <span class="st">"run.ch"</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="sample_info.html">sample_info</a></span><span class="op">(</span><span class="st">"S1"</span>, density <span class="op">=</span> <span class="fl">0.85</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  report_path <span class="op">=</span> <span class="st">"report.pdf"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="write_excel_report.html">write_excel_report</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>

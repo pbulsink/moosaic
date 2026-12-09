@@ -76,5 +76,5 @@ detect_peaks(trace)
 #> # A tibble: 1 × 8
 #>   peak_id apex_rt start_rt end_rt height has_shoulder is_shoulder parent_id
 #>     <int>   <dbl>    <dbl>  <dbl>  <dbl> <lgl>        <lgl>           <int>
-#> 1       1    1.00    0.939   1.06   75.8 FALSE        FALSE              NA
+#> 1       1   0.999    0.939   1.06   75.8 FALSE        FALSE              NA
 ```

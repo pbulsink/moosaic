@@ -7,7 +7,7 @@ where `F` is the FID area, `C` the carbon count and `M` the molar mass.
 ## Usage
 
 ``` r
-quantify(result, info, style = NULL, reference_peak = NULL)
+quantify(result, info, style = NULL, reference_peak = NULL, cal_table = NULL)
 ```
 
 ## Arguments
@@ -24,14 +24,27 @@ quantify(result, info, style = NULL, reference_peak = NULL)
 
 - style:
 
-  `"internal"` (relative to a reference peak), or an external
-  calibration curve: `"slope"`, `"slope_intercept"` or `"quadratic"`.
-  `NULL` uses option `moosaic.quant_style`.
+  `"internal"` (single-peak-pick total-carbon quantification relative to
+  a reference peak), or an external calibration curve: `"slope"`,
+  `"slope_intercept"` or `"quadratic"`. `NULL` (default) uses
+  `"slope_intercept"` when a calibration table is available (see
+  `cal_table`) and `moosaic.quant_style` (`"internal"` by default)
+  otherwise.
 
 - reference_peak:
 
   Component id of the reference peak for `style = "internal"`; `NULL`
   picks the largest well-identified peak. Ignored for external styles.
+
+- cal_table:
+
+  Calibration table from
+  [`read_calibration_table()`](https://pbulsink.github.io/moosaic/reference/read_calibration_table.md);
+  `NULL` uses option `moosaic.calibration_table` (set with
+  [`specify_calibration_table()`](https://pbulsink.github.io/moosaic/reference/specify_calibration_table.md)).
+  Used for external styles; an explicit `style = "internal"` ignores it.
+  Without a table, external styles fall back to the built-in calibration
+  data.
 
 ## Value
 

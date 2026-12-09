@@ -121,13 +121,24 @@
 <span></span>
 <span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/sample_info.html">sample_info</a></span><span class="op">(</span><span class="st">"S1"</span>, density <span class="op">=</span> <span class="fl">0.85</span><span class="op">)</span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/process_sample.html">process_sample</a></span><span class="op">(</span></span>
-<span>  ms_file    <span class="op">=</span> <span class="st">"run.ms"</span>,</span>
-<span>  fid_file   <span class="op">=</span> <span class="st">"run.ch"</span>,</span>
-<span>  info       <span class="op">=</span> <span class="va">info</span>,</span>
-<span>  ri_cal     <span class="op">=</span> <span class="st">"ONSITE.CAL"</span></span>
+<span>  ms_file     <span class="op">=</span> <span class="st">"run.ms"</span>,</span>
+<span>  fid_file    <span class="op">=</span> <span class="st">"run.ch"</span>,</span>
+<span>  info        <span class="op">=</span> <span class="va">info</span>,</span>
+<span>  ri_cal      <span class="op">=</span> <span class="st">"ONSITE.CAL"</span>,</span>
+<span>  report_path <span class="op">=</span> <span class="st">"report.pdf"</span> <span class="co"># also writes report.xlsx</span></span>
 <span><span class="op">)</span></span>
+<span><span class="va">res</span></span>
+<span><span class="co">#&gt; ── moosaic result (summarised) ──────────────────────────────────────────────</span></span>
+<span><span class="co">#&gt; Components:   981 (490 background)</span></span>
+<span><span class="co">#&gt; Windows:      490</span></span>
+<span><span class="co">#&gt; Identified:   410 of 491 analyte component(s); 110 with score &gt;= 800</span></span>
+<span><span class="co">#&gt; Peaks:        491</span></span>
+<span><span class="co">#&gt; Quantified:   total 100 wt% (internal style)</span></span>
+<span><span class="co">#&gt; Reference:    w5_c1</span></span>
+<span><span class="co">#&gt; GC recovery:  99.98 wt% (total 99.98 wt%)</span></span>
 <span><span class="fu"><a href="reference/total_compound_table.html">total_compound_table</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/write_excel_report.html">write_excel_report</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></code></pre></div>
+<p>When <code>report_path</code> is set, <code><a href="reference/process_sample.html">process_sample()</a></code> writes the Excel and PDF reports to that path when the pipeline finishes; each writer substitutes its own extension, so <code>report.pdf</code> also produces <code>report.xlsx</code>. Reports can still be written later with <code><a href="reference/write_excel_report.html">write_excel_report()</a></code> and <code><a href="reference/write_pdf_report.html">write_pdf_report()</a></code>.</p>
 <p><code><a href="reference/sample_info.html">sample_info()</a></code> collects the sample metadata (identifier, density, and any calibration information) used by quantification and the reports. An RI calibration file in ChemStation <code>.CAL</code> format — whitespace-delimited lines of retention time, retention index, and reference name — may be supplied to enable RI-based scoring; it is parsed and validated by <code><a href="reference/read_ri_calibration.html">read_ri_calibration()</a></code>.</p>
 <p>For workflows that require inspection or custom handling between stages, each stage is also exposed individually:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">

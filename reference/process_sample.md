@@ -20,8 +20,10 @@ process_sample(
   ri_cal = NULL,
   style = NULL,
   reference_peak = NULL,
+  cal_table = NULL,
   include_solvents = FALSE,
   summarize = TRUE,
+  report_path = NULL,
   verbose = TRUE
 )
 ```
@@ -41,17 +43,31 @@ process_sample(
 
   RI calibration; see
   [`identify_components()`](https://pbulsink.github.io/moosaic/reference/identify_components.md).
+  `NULL` searches without retention indices.
 
-- style, reference_peak:
+- style, reference_peak, cal_table:
 
   Quantification options; see
   [`quantify()`](https://pbulsink.github.io/moosaic/reference/quantify.md).
+  `cal_table` (from
+  [`read_calibration_table()`](https://pbulsink.github.io/moosaic/reference/read_calibration_table.md))
+  switches the default quantification to compound-type-matched external
+  curves.
 
 - include_solvents, summarize:
 
   Whether to include solvent peaks in the summary, and whether to run
   [`summarize_report()`](https://pbulsink.github.io/moosaic/reference/summarize_report.md)
   at all.
+
+- report_path:
+
+  Output path for the automated reports; `NULL` (default) writes
+  nothing. When a path is given,
+  [`write_pdf_report()`](https://pbulsink.github.io/moosaic/reference/write_pdf_report.md)
+  and
+  [`write_excel_report()`](https://pbulsink.github.io/moosaic/reference/write_excel_report.md)
+  each write to it with their extension applied.
 
 - verbose:
 
@@ -77,6 +93,12 @@ data.
 ``` r
 if (FALSE) { # \dontrun{
 res <- process_sample("run.ms", "run.ch", sample_info("S1", density = 0.85))
+res <- process_sample(
+  "run.ms",
+  "run.ch",
+  sample_info("S1", density = 0.85),
+  report_path = "report.pdf"
+)
 write_excel_report(res)
 } # }
 ```

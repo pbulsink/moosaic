@@ -51,7 +51,7 @@ where <code>F</code> is the FID area, <code>C</code> the carbon count and <code>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">quantify</span><span class="op">(</span><span class="va">result</span>, <span class="va">info</span>, style <span class="op">=</span> <span class="cn">NULL</span>, reference_peak <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">quantify</span><span class="op">(</span><span class="va">result</span>, <span class="va">info</span>, style <span class="op">=</span> <span class="cn">NULL</span>, reference_peak <span class="op">=</span> <span class="cn">NULL</span>, cal_table <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -67,15 +67,26 @@ where <code>F</code> is the FID area, <code>C</code> the carbon count and <code>
 
 
 <dt id="arg-style">style<a class="anchor" aria-label="anchor" href="#arg-style"></a></dt>
-<dd><p><code>"internal"</code> (relative to a reference peak), or an external
-calibration curve: <code>"slope"</code>, <code>"slope_intercept"</code> or <code>"quadratic"</code>.
-<code>NULL</code> uses option <code>moosaic.quant_style</code>.</p></dd>
+<dd><p><code>"internal"</code> (single-peak-pick total-carbon quantification
+relative to a reference peak), or an external calibration curve:
+<code>"slope"</code>, <code>"slope_intercept"</code> or <code>"quadratic"</code>. <code>NULL</code> (default) uses
+<code>"slope_intercept"</code> when a calibration table is available (see
+<code>cal_table</code>) and <code>moosaic.quant_style</code> (<code>"internal"</code> by default)
+otherwise.</p></dd>
 
 
 <dt id="arg-reference-peak">reference_peak<a class="anchor" aria-label="anchor" href="#arg-reference-peak"></a></dt>
 <dd><p>Component id of the reference peak for
 <code>style = "internal"</code>; <code>NULL</code> picks the largest well-identified peak.
 Ignored for external styles.</p></dd>
+
+
+<dt id="arg-cal-table">cal_table<a class="anchor" aria-label="anchor" href="#arg-cal-table"></a></dt>
+<dd><p>Calibration table from <code><a href="read_calibration_table.html">read_calibration_table()</a></code>; <code>NULL</code>
+uses option <code>moosaic.calibration_table</code> (set with
+<code><a href="specify_calibration_table.html">specify_calibration_table()</a></code>). Used for external styles; an explicit
+<code>style = "internal"</code> ignores it. Without a table, external styles fall
+back to the built-in calibration data.</p></dd>
 
 </dl></div>
     <div class="section level2">

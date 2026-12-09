@@ -37,7 +37,7 @@ Locate unresolved shoulders within a peak
 - depth_frac:
 
   Numeric; a second-derivative dip must have a prominence of at least
-  this fraction of the apex's second-derivative depth.
+  this fraction of the second-derivative depth at the apex.
 
 - width_frac:
 
@@ -78,7 +78,10 @@ sign, so a small component on the flank of a larger peak, where the
 second derivative is positive, is still found. On synthetic Gaussians at
 moderate noise, a 10% component 3 sigma from the apex is reliably found;
 5% components, or components 2.5 sigma or less away, generally are not:
-their dips are no larger than noise dips.
+their dips are no larger than noise dips. At 2 sigma separation even a
+10% component produces no local minimum in the second derivative (the
+main peak's curvature is still monotone decreasing there), so it is not
+detectable by this method.
 
 The noise gate slides with distance from the apex. Peak sigma is
 estimated from the full width at half maximum (FWHM / 2.355) of `y`. A
