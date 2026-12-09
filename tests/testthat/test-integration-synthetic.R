@@ -58,8 +58,9 @@ test_that("synthetic run: truth is recovered from deconvolution to compound tabl
     max(abs(as.numeric(tbl$`Retention Time`) - truth$rt)),
     2 * 0.27 / 60
   )
-  # Gaussians of equal height: FID area is proportional to width
-  ratio <- tbl$`Area (FID)` / truth$width
+  # Gaussians of equal height: FID area is proportional to width.
+  # Area (FID) is report-formatted text; coerce back to numeric.
+  ratio <- as.numeric(tbl$`Area (FID)`) / truth$width
   expect_lt(max(ratio) / min(ratio) - 1, 0.1)
   # Internal-standard quantification sums to 100 wt%
   expect_equal(sum(res$peaks$wt_pct), 100, tolerance = 1e-6)

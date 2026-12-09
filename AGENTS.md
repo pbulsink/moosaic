@@ -103,7 +103,9 @@ Automated data extraction, deconvolution, and spectral searching for GC-FID/MS d
 - `rank_pa.R` - rank estimate by parallel analysis
 - `rank_svd.R` - rank estimate from cumulative explained variance
 - `read_experiment.R` - read a GC-FID/MS experiment from ChemStation files [export]
-- `read_ri_calibration.R` - read an RI calibration file [export]
+- `read_calibration_table.R` - read a wide response calibration CSV into targets/points [export]
+- `read_ri_cal_csv.R` - parse a CSV-format RI calibration (Time/RI/Type)
+- `read_ri_calibration.R` - read an RI calibration file (.CAL or .csv) [export]
 - `recovery_excluded.R` - names excluded from GC recovery
 - `reference_peak_ok.R` - which peaks can act as the internal reference
 - `report_path.R` - default report file name and path check (`.report_path()`, `.check_report_path()`)
@@ -122,6 +124,7 @@ Automated data extraction, deconvolution, and spectral searching for GC-FID/MS d
 - `smooth_signal.R` - Savitzky-Golay smoothing
 - `specify_identification_penalties.R` - specify identification penalties [export]
 - `specify_library.R` - specify library paths for spectral searching [export]
+- `specify_calibration_table.R` - specify a response calibration table [export]
 - `specify_ri_calibration.R` - specify RI calibration file [export]
 - `specify_search_params.R` - specify search parameters [export]
 - `standardize_fid.R` - standardize FID data to internal structure
@@ -132,6 +135,7 @@ Automated data extraction, deconvolution, and spectral searching for GC-FID/MS d
 - `summary_notes.R` - report footnotes (`.summary_notes()`, `.element_note()`)
 - `to_als_input.R` - build the argument list for `ALS::als()`
 - `total_compound_table.R` - total compound table [export]
+- `validate_calibration_table.R` - validate a calibration table object
 - `validate_gcms_fid_exp.R` - validate a gcms_fid_exp object
 - `write_excel_report.R` - write the Excel report (openxlsx) [export]
 - `write_msp.R` - write components to an MSP file [export]
@@ -252,7 +256,9 @@ One function per file: exported functions are the public API (32 exports plus `.
 | `rank_pa.R` | Rank estimate by parallel analysis with column permutations | `.rank_pa()` |
 | `rank_svd.R` | Rank estimate from cumulative explained variance of SVD | `.rank_svd()` |
 | `read_experiment.R` | Read ChemStation `.ms`/`.ch` files via chromConverter into a gcms_fid_exp | `read_experiment()` |
-| `read_ri_calibration.R` | Parse a whitespace-delimited RI calibration (`.CAL`) file | `read_ri_calibration()` |
+| `read_calibration_table.R` | Read a wide response calibration CSV into targets/points | `read_calibration_table()` |
+| `read_ri_cal_csv.R` | Parse a CSV-format RI calibration (Time/RI/Type) | `.read_ri_cal_csv()` |
+| `read_ri_calibration.R` | Read an RI calibration file (`.CAL` or `.csv`) | `read_ri_calibration()` |
 | `recovery_excluded.R` | Names excluded from GC recovery calculations | `.recovery_excluded()` |
 | `reference_peak_ok.R` | Which peaks can act as the internal reference peak | `.reference_peak_ok()` |
 | `report_path.R` | Default report file name and path validation | `.report_path()`, `.check_report_path()` |
@@ -271,6 +277,7 @@ One function per file: exported functions are the public API (32 exports plus `.
 | `smooth_signal.R` | Savitzky-Golay smoothing of a signal | `.smooth_signal()` |
 | `specify_identification_penalties.R` | Configure RI grace, per-unit penalty, element penalties, allowed elements | `specify_identification_penalties()` |
 | `specify_library.R` | Store NIST-format library paths (list) after existence checks | `specify_library()` |
+| `specify_calibration_table.R` | Store a parsed response calibration table after validation | `specify_calibration_table()` |
 | `specify_ri_calibration.R` | Store the RI calibration path after parse validation | `specify_ri_calibration()` |
 | `specify_search_params.R` | Configure search function type, hits, threads, RI column type, min match factor | `specify_search_params()` |
 | `standardize_fid.R` | Standardize raw FID data to the internal structure | `.standardize_fid()` |
@@ -281,6 +288,7 @@ One function per file: exported functions are the public API (32 exports plus `.
 | `summary_notes.R` | Report footnotes (element and method notes) | `.summary_notes()`, `.element_note()` |
 | `to_als_input.R` | Build the CList/PsiList/S/x/x2 argument list for `ALS::als()` | `.to_als_input()` |
 | `total_compound_table.R` | Total compound table with areas, ratios, scores | `total_compound_table()` |
+| `validate_calibration_table.R` | Validate a calibration table object | `.validate_cal_table()` |
 | `validate_gcms_fid_exp.R` | Validate gcms_fid_exp structure (rt order, lengths, types) | `.validate_gcms_fid_exp()` |
 | `write_excel_report.R` | Write the multi-sheet Excel report via openxlsx | `write_excel_report()` |
 | `write_msp.R` | Write components to an MSP file (intensities max 999) | `write_msp()` |

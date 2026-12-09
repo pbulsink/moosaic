@@ -7,8 +7,11 @@
 #' @param ms_file,fid_file Paths to the ChemStation MS (`.ms`) and FID (`.ch`)
 #'   files.
 #' @param info Sample metadata from [sample_info()].
-#' @param ri_cal RI calibration; see [identify_components()].
-#' @param style,reference_peak Quantification options; see [quantify()].
+#' @param ri_cal RI calibration; see [identify_components()]. `NULL` searches
+#'   without retention indices.
+#' @param style,reference_peak,cal_table Quantification options; see
+#'   [quantify()]. `cal_table` (from [read_calibration_table()]) switches the
+#'   default quantification to compound-type-matched external curves.
 #' @param include_solvents,summarize Whether to include solvent peaks in the
 #'   summary, and whether to run [summarize_report()] at all.
 #' @param report_path Output path for the automated reports; `NULL` (default)
@@ -43,6 +46,7 @@ process_sample <- function(
   ri_cal = NULL,
   style = NULL,
   reference_peak = NULL,
+  cal_table = NULL,
   include_solvents = FALSE,
   summarize = TRUE,
   report_path = NULL,
@@ -60,6 +64,7 @@ process_sample <- function(
     ri_cal = ri_cal,
     style = style,
     reference_peak = reference_peak,
+    cal_table = cal_table,
     include_solvents = include_solvents,
     summarize = summarize,
     report_path = report_path,
@@ -126,7 +131,8 @@ process_sample <- function(
     result,
     info,
     style = style,
-    reference_peak = reference_peak
+    reference_peak = reference_peak,
+    cal_table = cal_table
   )
   if (summarize) {
     if (verbose) {
@@ -150,7 +156,7 @@ process_sample <- function(
 
 #' Validate process_sample() arguments and processing options
 #'
-#' @param ri_cal,style,reference_peak,include_solvents,summarize,report_path,verbose
+#' @param ri_cal,style,reference_peak,cal_table,include_solvents,summarize,report_path,verbose
 #'   Arguments passed to [process_sample()].
 #' @param call Call environment for errors.
 #'
@@ -160,6 +166,7 @@ process_sample <- function(
   ri_cal,
   style,
   reference_peak,
+  cal_table,
   include_solvents,
   summarize,
   report_path,
@@ -167,6 +174,7 @@ process_sample <- function(
   call = rlang::caller_env()
 ) {
   .check_report_path(report_path, call)
+  .validate_cal_table(cal_table, call = call)
   for (arg in c("include_solvents", "summarize", "verbose")) {
     value <- get(arg)
     if (!rlang::is_bool(value)) {

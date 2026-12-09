@@ -8,17 +8,23 @@ read_ri_calibration(path)
 }
 \arguments{
 \item{path}{Path to a whitespace-delimited \code{.CAL} file with no header and
-one reference compound per line: \verb{rt RI col3 col4 name}. The name may
-contain spaces.}
+one reference compound per line: \verb{rt RI col3 col4 name} (the name may
+contain spaces), or to a \code{.csv} export with \code{Time}, \code{RI} and \code{Type}
+columns.}
 }
 \value{
-A tibble with \code{rt}, \code{ri}, \code{col3}, \code{col4} (numeric) and \code{name}.
+A tibble with \code{rt}, \code{ri} (numeric) and \code{name}; \code{.CAL} files also
+carry the numeric \code{col3} and \code{col4} columns.
 }
 \description{
 Read an RI calibration file
 }
 \details{
-Blank lines are ignored. Aborts if the file is missing, a field
-is not numeric (the message names the line), there are fewer than two
-references, or \code{rt} or \code{ri} is not strictly increasing.
+The format is chosen by file extension: \code{.csv} files are parsed
+by the CSV reader, anything else as a ChemStation \code{.CAL} file. Blank
+lines are ignored in the \code{.CAL} format. Aborts if the file is missing, a
+field is not numeric, or there are fewer than two references. The \code{.CAL}
+format additionally requires \code{rt} and \code{ri} to be strictly increasing;
+the CSV format may mix an alkane ladder with named targets and is sorted
+by retention time.
 }

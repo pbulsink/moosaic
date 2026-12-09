@@ -8,6 +8,7 @@
   ri_cal,
   style,
   reference_peak,
+  cal_table,
   include_solvents,
   summarize,
   report_path,
@@ -16,7 +17,7 @@
 )
 }
 \arguments{
-\item{ri_cal, style, reference_peak, include_solvents, summarize, report_path, verbose}{Arguments passed to \code{\link[=process_sample]{process_sample()}}.}
+\item{ri_cal, style, reference_peak, cal_table, include_solvents, summarize, report_path, verbose}{Arguments passed to \code{\link[=process_sample]{process_sample()}}.}
 
 \item{call}{Call environment for errors.}
 }

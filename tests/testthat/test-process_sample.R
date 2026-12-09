@@ -52,8 +52,9 @@ mock_pipeline <- function(env = parent.frame()) {
     }),
     quantify = mark(
       "quantify",
-      \(result, info, style = NULL, reference_peak = NULL) {
+      \(result, info, style = NULL, reference_peak = NULL, cal_table = NULL) {
         q$quant$style <- style
+        q$quant$cal_table <- cal_table
         q
       }
     ),
@@ -400,6 +401,56 @@ test_that("process_sample() details a failing FID baseline", {
   ))
   expect_true(any(grepl("FID baseline needs attention", msgs, fixed = TRUE)))
   expect_true(any(grepl("curvature", msgs, fixed = TRUE)))
+})
+
+test_that("process_sample() passes cal_table through to quantify()", {
+  mock_pipeline()
+  withr::local_options(moosaic.library_path = list(tempdir()))
+  cal <- list(
+    targets = tibble::tibble(
+      target = "n-heptane",
+      synonyms = NA,
+      type = "hydrocarbon",
+      rt = 3.284,
+      ri = 700,
+      carbon = 7L,
+      hydrogen = 16L,
+      oxygen = 0L
+    ),
+    points = tibble::tibble(
+      target = c("n-heptane", "n-heptane"),
+      level = c(100, 1000),
+      conc = c(100, 1000),
+      resp = c(500, 5000)
+    )
+  )
+  out <- process_sample(
+    "a.ms",
+    "a.ch",
+    sample_info("S1"),
+    cal_table = cal,
+    summarize = FALSE
+  )
+  expect_equal(out$quant$cal_table, cal)
+})
+
+test_that("process_sample() rejects an invalid cal_table before reading files", {
+  calls <- mock_pipeline()
+  withr::local_options(moosaic.library_path = list(tempdir()))
+  expect_error(
+    process_sample("a.ms", "a.ch", sample_info("S1"), cal_table = 42),
+    class = "moosaic-error-bad_calibration"
+  )
+  expect_error(
+    process_sample(
+      "a.ms",
+      "a.ch",
+      sample_info("S1"),
+      cal_table = list(targets = tibble::tibble(target = "a"))
+    ),
+    class = "moosaic-error-bad_calibration"
+  )
+  expect_length(calls(), 0L)
 })
 
 test_that("process_sample() summarises identification results", {

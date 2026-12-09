@@ -207,6 +207,7 @@ All defaults in **one file**: `R/aaa-options.R` (`.moosaic_default_options()`); 
 | `moosaic.allowed_elements` | `c("C","H","O","N","S")` | element filter |
 | `moosaic.disallowed_element_penalty` | `100` | element penalty (per atom of an element neither allowed nor listed) |
 | `moosaic.quant_style` | `"internal"` | quantification |
+| `moosaic.calibration_table` | `NULL` | quantification |
 
 | File | Function | Exported | Purpose |
 |---|---|---|---|
@@ -221,6 +222,7 @@ All defaults in **one file**: `R/aaa-options.R` (`.moosaic_default_options()`); 
 | `specify_library.R` | `specify_library(paths)` | yes | accepts a character vector or list of paths; checks each exists; stores as list |
 | `specify_search_params.R` | `specify_search_params(type, hits, threads, ri_column_type, min_match_factor)` | yes | |
 | `specify_ri_calibration.R` | `specify_ri_calibration(path)` | yes | checks file exists and parses |
+| `specify_calibration_table.R` | `specify_calibration_table(path)` | yes | parses via `read_calibration_table()` and stores the table |
 | `specify_identification_penalties.R` | `specify_identification_penalties(ri_grace, ri_penalty_per_unit, element_penalties, allowed_elements)` | yes | |
 
 **Unit tests** (all with `withr::local_options()`):
@@ -501,7 +503,7 @@ Core ownership prevents duplicate assignment of an identical boundary apex; it
 is not spectral matching across fits and does not guarantee removal of shifted
 duplicate estimates. Cores with no retained analyte contribute no FID area.
 
-**Unit tests:** trapezoid on known function; apportioned areas sum to raw area (1e-8); background excluded from apportioning; tibble columns.
+**Unit tests:** trapezoid on known function; apportioned areas sum to raw area (1e-8); background excluded from apportioning; tibble columns; a window with no MS signal inside the m/z range → empty component list (`moosaic-message-no_signal`), not an error.
 
 **Stage tests:** `process_window()` on synthetic pair → 2 analyte components + optional background, rt within 1 scan.
 
@@ -519,7 +521,9 @@ duplicate estimates. Cores with no retained analyte contribute no FID area.
 | `write_msp.R` | `write_msp(components, path)` | yes (export only) |
 | `run_mspepsearch.R` | `.run_mspepsearch(queries)` | no — dispatches to `mspepsearchr` function from option; aborts without library |
 | `parse_search_results.R` | `.parse_search_results(hits)` | no — list of data frames → tibble(component_id, hit_rank, name, cas, formula, mw, mf, rmf, prob, library_ri) using `unknown_name` attr |
-| `read_ri_calibration.R` | `read_ri_calibration(path)` | yes — `.CAL` format (1.4) → tibble(rt, ri, col3, col4, name) |
+| `read_ri_calibration.R` | `read_ri_calibration(path)` | yes — `.CAL` format (1.4) → tibble(rt, ri, col3, col4, name); `.csv` (Time/RI/Type) dispatches to `.read_ri_cal_csv()` → tibble(rt, ri, name) sorted by rt |
+| `read_calibration_table.R` | `read_calibration_table(path)` | yes — wide method CSV → list(targets, points) in the `calibration_targets`/`calibration_points` shapes |
+| `validate_calibration_table.R` | `.validate_cal_table(cal_table)` | no | structure check; aborts `moosaic-error-bad_calibration` |
 | `compute_ri.R` | `.compute_ri(rt, ri_cal)` | no — van den Dool & Kratz |
 | `ri_penalty.R` | `.ri_penalty(observed, library, grace, per_unit)` | no |
 | `parse_formula.R` | `.parse_formula(formula)` | no — ported from fidms |
@@ -656,7 +660,9 @@ Each step: unit tests → implement → stage tests → challenge tests → cove
 | Localized deconvolution | Bound ownership cores by 0.5 min and four FID apexes by default, with padded fit context and deterministic half-open apex ownership. This removes the whole-region rank ceiling without raising the per-fit rank cap. Validate counts and spectra on crowded synthetic runs; real-data component recovery remains a separate challenge. |
 | Identification progress | Preserve batched searching; optional verbose progress advances after the library call and during annotation, not within the search backend. |
 | Print methods & stage tracking | One adaptive `print()` per class (`gcms_fid_exp`, `moosaic_result`, `moosaic_sample`); a `stage` attribute set by each pipeline stage (with a content-based fallback for `moosaic_result`) drives the header. `process_sample()` verbose messages give a one-line baseline verdict (full offset/slope/curvature/noise detail only on failure) and an identification count/quality breakdown. |
+| No-signal windows | `process_window()` returns an empty component list (message `moosaic-message-no_signal`) when the window's ions all fall outside the `mz_min`/`mz_max` range (scans exist but the binned matrix has zero columns); `deconvolve_run()` keeps the window in `$windows` so one empty window cannot abort the run. Seen on real 35–300 m/z acquisitions with default `mz_min = 35` (early solvent windows). |
 | Automated reports | `process_sample()` takes `report_path = NULL`; when set, it calls `write_pdf_report()` and `write_excel_report()` on the finished result, each writing to `report_path` with its own extension (`tools::file_path_sans_ext()` + `.pdf`/`.xlsx`). Validated by `.check_report_path()` in `.validate_process_sample_options()`, so a bad path aborts before any data is read. |
+| RI-optional search & external calibration | RI stays optional: `ri_cal = NULL` searches without retention indices (`.component_to_query()` omits `retention_index`). `read_ri_calibration()` also accepts the column RI CSV (alkane ladder + named targets, `Time`/`RI`/`Type`, sorted by rt). Quantification defaults to single-peak-pick `"internal"`; when a calibration table is supplied (`cal_table` argument, `specify_calibration_table()`, or the `moosaic.calibration_table` option) the default style becomes compound-type-matched `"slope_intercept"`, using the table's `targets`/`points` for `.match_targets()`, `.assign_target_rows()` and `.fit_calibration()`. An explicit `style` always wins over the table. |
 
 ## 20. Later extensions
 

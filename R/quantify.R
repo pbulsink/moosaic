@@ -7,12 +7,20 @@
 #'
 #' @param result A `moosaic_result` after [identify_components()].
 #' @param info Sample metadata from `sample_info()`.
-#' @param style `"internal"` (relative to a reference peak), or an external
-#'   calibration curve: `"slope"`, `"slope_intercept"` or `"quadratic"`.
-#'   `NULL` uses option `moosaic.quant_style`.
+#' @param style `"internal"` (single-peak-pick total-carbon quantification
+#'   relative to a reference peak), or an external calibration curve:
+#'   `"slope"`, `"slope_intercept"` or `"quadratic"`. `NULL` (default) uses
+#'   `"slope_intercept"` when a calibration table is available (see
+#'   `cal_table`) and `moosaic.quant_style` (`"internal"` by default)
+#'   otherwise.
 #' @param reference_peak Component id of the reference peak for
 #'   `style = "internal"`; `NULL` picks the largest well-identified peak.
 #'   Ignored for external styles.
+#' @param cal_table Calibration table from [read_calibration_table()]; `NULL`
+#'   uses option `moosaic.calibration_table` (set with
+#'   [specify_calibration_table()]). Used for external styles; an explicit
+#'   `style = "internal"` ignores it. Without a table, external styles fall
+#'   back to the built-in calibration data.
 #'
 #' @return `result` with a `peaks` tibble (one row per analyte component by
 #'   retention time: the peak table columns plus `origin`, `family`,
@@ -39,7 +47,13 @@
 #' }
 #'
 #' @export
-quantify <- function(result, info, style = NULL, reference_peak = NULL) {
+quantify <- function(
+  result,
+  info,
+  style = NULL,
+  reference_peak = NULL,
+  cal_table = NULL
+) {
   call <- rlang::current_env()
   if (!inherits(result, "moosaic_result")) {
     .moosaic_abort(
@@ -55,8 +69,17 @@ quantify <- function(result, info, style = NULL, reference_peak = NULL) {
       call = call
     )
   }
+  cal_table <- cal_table %||% .get_moosaic_option("calibration_table")
+  .validate_cal_table(cal_table, call = call)
   style <- rlang::arg_match0(
-    style %||% .get_moosaic_option("quant_style"),
+    style %||%
+      {
+        if (is.null(cal_table)) {
+          .get_moosaic_option("quant_style")
+        } else {
+          "slope_intercept"
+        }
+      },
     c("internal", "slope", "slope_intercept", "quadratic"),
     arg_nm = "style",
     error_call = call
@@ -124,8 +147,18 @@ quantify <- function(result, info, style = NULL, reference_peak = NULL) {
     )
     peaks$calibration_target <- NA_character_
   } else {
-    curves <- .fit_calibration(calibration_points, style)
-    matched <- .match_targets(peaks$name, calibration_targets)
+    cal_points <- if (is.null(cal_table)) {
+      calibration_points
+    } else {
+      cal_table$points
+    }
+    cal_targets <- if (is.null(cal_table)) {
+      calibration_targets
+    } else {
+      cal_table$targets
+    }
+    curves <- .fit_calibration(cal_points, style)
+    matched <- .match_targets(peaks$name, cal_targets)
     if (all(is.na(matched))) {
       .moosaic_abort(
         "No calibration targets were identified; use {.code style = \"internal\"} instead.",
@@ -140,7 +173,7 @@ quantify <- function(result, info, style = NULL, reference_peak = NULL) {
       curves[match(matched[is_target], curves$target), ]
     ) *
       info$dilution
-    gov <- .assign_target_rows(peaks, matched, calibration_targets)
+    gov <- .assign_target_rows(peaks, matched, cal_targets)
     relative <- !is_target & !is.na(gov)
     g <- gov[relative]
     amount[relative] <- .polyarc_mass(

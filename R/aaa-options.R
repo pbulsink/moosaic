@@ -70,6 +70,7 @@
     moosaic.allowed_elements = c("C", "H", "O", "N", "S"),
     moosaic.disallowed_element_penalty = 100,
     # Quantification
-    moosaic.quant_style = "internal"
+    moosaic.quant_style = "internal",
+    moosaic.calibration_table = NULL
   )
 }

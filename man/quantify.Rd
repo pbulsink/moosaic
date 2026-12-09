@@ -4,20 +4,29 @@
 \alias{quantify}
 \title{Quantify identified components (Polyarc)}
 \usage{
-quantify(result, info, style = NULL, reference_peak = NULL)
+quantify(result, info, style = NULL, reference_peak = NULL, cal_table = NULL)
 }
 \arguments{
 \item{result}{A \code{moosaic_result} after \code{\link[=identify_components]{identify_components()}}.}
 
 \item{info}{Sample metadata from \code{sample_info()}.}
 
-\item{style}{\code{"internal"} (relative to a reference peak), or an external
-calibration curve: \code{"slope"}, \code{"slope_intercept"} or \code{"quadratic"}.
-\code{NULL} uses option \code{moosaic.quant_style}.}
+\item{style}{\code{"internal"} (single-peak-pick total-carbon quantification
+relative to a reference peak), or an external calibration curve:
+\code{"slope"}, \code{"slope_intercept"} or \code{"quadratic"}. \code{NULL} (default) uses
+\code{"slope_intercept"} when a calibration table is available (see
+\code{cal_table}) and \code{moosaic.quant_style} (\code{"internal"} by default)
+otherwise.}
 
 \item{reference_peak}{Component id of the reference peak for
 \code{style = "internal"}; \code{NULL} picks the largest well-identified peak.
 Ignored for external styles.}
+
+\item{cal_table}{Calibration table from \code{\link[=read_calibration_table]{read_calibration_table()}}; \code{NULL}
+uses option \code{moosaic.calibration_table} (set with
+\code{\link[=specify_calibration_table]{specify_calibration_table()}}). Used for external styles; an explicit
+\code{style = "internal"} ignores it. Without a table, external styles fall
+back to the built-in calibration data.}
 }
 \value{
 \code{result} with a \code{peaks} tibble (one row per analyte component by

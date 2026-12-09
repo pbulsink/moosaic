@@ -11,6 +11,7 @@ process_sample(
   ri_cal = NULL,
   style = NULL,
   reference_peak = NULL,
+  cal_table = NULL,
   include_solvents = FALSE,
   summarize = TRUE,
   report_path = NULL,
@@ -23,9 +24,12 @@ files.}
 
 \item{info}{Sample metadata from \code{\link[=sample_info]{sample_info()}}.}
 
-\item{ri_cal}{RI calibration; see \code{\link[=identify_components]{identify_components()}}.}
+\item{ri_cal}{RI calibration; see \code{\link[=identify_components]{identify_components()}}. \code{NULL} searches
+without retention indices.}
 
-\item{style, reference_peak}{Quantification options; see \code{\link[=quantify]{quantify()}}.}
+\item{style, reference_peak, cal_table}{Quantification options; see
+\code{\link[=quantify]{quantify()}}. \code{cal_table} (from \code{\link[=read_calibration_table]{read_calibration_table()}}) switches the
+default quantification to compound-type-matched external curves.}
 
 \item{include_solvents, summarize}{Whether to include solvent peaks in the
 summary, and whether to run \code{\link[=summarize_report]{summarize_report()}} at all.}

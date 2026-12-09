@@ -1,5 +1,19 @@
 # Challenge register
 
+## 2026-12-08: no-signal windows abort process_sample() on 35-300 m/z runs
+
+In `dev/compare_acquisition.R`, runs b/c/e (35-300 m/z acquisitions) produced
+all-NA rows in `acquisition_comparison_ms.csv`: their early solvent windows
+contain scans whose ions are all below `moosaic.mz_min`, so `.drop_empty_mz()`
+left a zero-column matrix and `estimate_rank()` aborted ("D must be a
+non-empty numeric matrix without missing values"), killing the whole
+`process_sample()` call which the comparison script caught as an all-NA row.
+
+Fix: `process_window()` now returns an empty component list with a
+`moosaic-message-no_signal` message when the window matrix has zero m/z
+columns; `deconvolve_run()` keeps the window in `$windows`. Full MS block
+re-run of the acquisition comparison is pending.
+
 ## 2026-11-27: trace oxygenates vs AMDIS (phenols-in-diesel)
 
 Per-window diagnostics (`dev/diagnose_targets.R`) showed phenol, 2-methyl-,

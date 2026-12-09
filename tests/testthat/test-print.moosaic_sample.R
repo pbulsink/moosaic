@@ -23,7 +23,8 @@ test_that("print.moosaic_sample() omits empty optional fields", {
   expect_match(out, "S2", fixed = TRUE)
   expect_false(grepl("Name:", out, fixed = TRUE))
   expect_false(grepl("Project:", out, fixed = TRUE))
-  expect_false(grepl("Analyst:", out, fixed = TRUE))
+  # analyst defaults to the current system user, so Analyst: is shown
+  expect_match(out, "Analyst:", fixed = TRUE)
 })
 
 test_that("print.moosaic_sample() returns the object invisibly", {
