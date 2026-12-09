@@ -8,6 +8,13 @@ test_that(".sg_coefs() first-derivative filter recovers the slope of a line", {
   expect_equal(.apply_filter(x, .sg_coefs(7, 3, 1))[10], 3)
 })
 
+test_that(".sg_coefs() handles large windows without singularity", {
+  coefs <- .sg_coefs(1001, 3, 2)
+  expect_length(coefs, 1001)
+  expect_true(all(is.finite(coefs)))
+  expect_equal(sum(coefs), 0)
+})
+
 test_that(".sg_coefs() aborts on even windows and bad orders", {
   expect_error(.sg_coefs(6), class = "moosaic-error-bad_window")
   expect_error(.sg_coefs(5, order = 5), class = "moosaic-error-bad_argument")

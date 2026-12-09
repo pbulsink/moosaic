@@ -17,7 +17,12 @@ the cheaper rank methods.}
 }
 \value{
 A list of \code{moosaic_component} objects. A flat background component
-is added last when \code{moosaic.background_component} is \code{TRUE}.
+is added last when \code{moosaic.background_component} is \code{TRUE}. Windows too
+degenerate to fit yield an empty list instead of an error: no MS signal
+inside the \code{moosaic.mz_min}/\code{moosaic.mz_max} range (message of class
+\code{no_signal}), or fewer scans or m/z columns than the rank the fit needs
+(class \code{degenerate_window}; \code{ALS::als()} cannot handle the exact-zero
+residuals such fits produce).
 }
 \description{
 Extracts the window's MS matrix and FID, estimates the rank, builds FID

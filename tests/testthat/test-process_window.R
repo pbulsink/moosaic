@@ -142,3 +142,58 @@ test_that("process_window() copes with a window of only a few scans", {
   comps <- suppressMessages(suppressWarnings(process_window(tiny, mk_pair())))
   expect_true(length(comps) >= 1L)
 })
+
+test_that("process_window() skips a window whose m/z are all below mz_min", {
+  exp <- mk_pair()
+  withr::local_options(moosaic.mz_min = 60) # analytes sit at 40-52
+  win <- list(window_id = 3L, start_rt = 9.85, end_rt = 10.22)
+  expect_message(
+    comps <- process_window(win, exp),
+    class = "moosaic-message-no_signal"
+  )
+  expect_identical(comps, list())
+})
+
+test_that("process_window() skips a window too small for the required rank", {
+  exp <- mk_pair()
+  # Two scans with the background on: the fit needs rank 2 but
+  # min(dim(D)) = 2 m/z... force degeneracy with a single m/z instead.
+  withr::local_options(
+    moosaic.background_component = TRUE,
+    moosaic.mz_min = 40,
+    moosaic.mz_max = 40.5 # keeps only m/z 40 of the 40-52 analyte ions
+  )
+  win <- list(window_id = 4L, start_rt = 9.95, end_rt = 10.15)
+  expect_message(
+    comps <- process_window(win, exp),
+    class = "moosaic-message-degenerate_window"
+  )
+  expect_identical(comps, list())
+})
+
+test_that("process_window() skips windows below the fit's matrix rank", {
+  exp <- mk_pair()
+  # Signal on a single scan and proportional m/z columns: matrix rank 1,
+  # while the background fit needs rank 2 (ALS would hit zero residuals).
+  local_mocked_bindings(
+    extract_ms_matrix = \(exp, window, ...) {
+      w <- .parse_window(window)
+      list(
+        D = matrix(
+          c(0, 0, 146, 0, 0, 0, 0, 150, 0, 0),
+          nrow = 5,
+          dimnames = list(NULL, c("40", "44"))
+        ),
+        rt = seq(w$start_rt, w$end_rt, length.out = 5),
+        mz = c(40, 44),
+        window_id = w$window_id
+      )
+    }
+  )
+  win <- list(window_id = 5L, start_rt = 9.95, end_rt = 10.15)
+  expect_message(
+    comps <- process_window(win, exp),
+    class = "moosaic-message-degenerate_window"
+  )
+  expect_identical(comps, list())
+})

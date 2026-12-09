@@ -8,7 +8,7 @@ sample_info(
   sample_id,
   sample_name = "",
   project_code = "",
-  analyst = "",
+  analyst = NULL,
   density = 1,
   methanol_wt_pct = 0,
   water_wt_pct = 0,
@@ -21,7 +21,8 @@ sample_info(
 
 \item{sample_name, project_code}{Optional descriptive strings.}
 
-\item{analyst}{Character vector of analysts; joined with \code{"/"}.}
+\item{analyst}{Character vector of analysts; joined with \code{"/"}. When
+missing, empty, or \code{""}, defaults to the current system user name.}
 
 \item{density}{Sample density (g/mL), positive.}
 

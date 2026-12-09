@@ -9,6 +9,23 @@ test_that("sample_info() stores metadata with defaults", {
   expect_equal(info$report_date, as.Date("2026-01-02"))
 })
 
+test_that("sample_info() defaults analyst to the system user", {
+  user <- Sys.info()[["user"]]
+  skip_if(is.null(user) || is.na(user), "no system user available")
+  expect_equal(sample_info("S1")$analyst, user)
+  expect_equal(sample_info("S1", analyst = NULL)$analyst, user)
+  expect_equal(sample_info("S1", analyst = "")$analyst, user)
+  expect_equal(sample_info("S1", analyst = character())$analyst, user)
+})
+
+test_that(".resolve_analyst() returns empty string without a system user", {
+  testthat::local_mocked_bindings(
+    Sys.info = function() c(user = NA),
+    .package = "base"
+  )
+  expect_equal(moosaic:::.resolve_analyst(NULL), "")
+})
+
 test_that("sample_info() validates its arguments", {
   expect_error(sample_info(1), class = "moosaic-error-bad_argument")
   expect_error(

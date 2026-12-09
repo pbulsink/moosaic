@@ -37,8 +37,10 @@
     )
   }
   h <- (window - 1) / 2
-  t <- seq(-h, h)
+  # Scale t to [-1, 1]: raw -h:h makes crossprod(A) singular for large windows
+  t <- seq(-1, 1, length.out = window)
   A <- outer(t, 0:order, `^`)
-  pinv <- solve(crossprod(A), t(A))
-  rev(factorial(deriv) * pinv[deriv + 1, ])
+  # QR-based pseudo-inverse avoids squaring the condition number
+  pinv <- qr.coef(qr(A), diag(window))
+  rev(factorial(deriv) * pinv[deriv + 1, ] / h^deriv)
 }

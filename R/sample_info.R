@@ -2,7 +2,8 @@
 #'
 #' @param sample_id Sample identifier (single string).
 #' @param sample_name,project_code Optional descriptive strings.
-#' @param analyst Character vector of analysts; joined with `"/"`.
+#' @param analyst Character vector of analysts; joined with `"/"`. When
+#'   missing, empty, or `""`, defaults to the current system user name.
 #' @param density Sample density (g/mL), positive.
 #' @param methanol_wt_pct,water_wt_pct Methanol and water content (wt%), from
 #'   0 to 100, not seen by GC.
@@ -21,7 +22,7 @@ sample_info <- function(
   sample_id,
   sample_name = "",
   project_code = "",
-  analyst = "",
+  analyst = NULL,
   density = 1,
   methanol_wt_pct = 0,
   water_wt_pct = 0,
@@ -63,7 +64,7 @@ sample_info <- function(
       sample_id = sample_id,
       sample_name = sample_name,
       project_code = project_code,
-      analyst = paste(analyst, collapse = "/"),
+      analyst = .resolve_analyst(analyst),
       density = density,
       methanol_wt_pct = methanol_wt_pct,
       water_wt_pct = water_wt_pct,
@@ -72,4 +73,27 @@ sample_info <- function(
     ),
     class = "moosaic_sample"
   )
+}
+
+#' Resolve the analyst name, defaulting to the system user
+#'
+#' @param analyst Character vector of analysts, or `NULL`.
+#'
+#' @return A single string: the analysts joined with `"/"`, or the current
+#'   system user name when `analyst` is missing, empty, or all `""`.
+#'
+#' @keywords internal
+.resolve_analyst <- function(analyst) {
+  if (
+    is.null(analyst) ||
+      length(analyst) == 0L ||
+      !any(nzchar(analyst))
+  ) {
+    user <- Sys.info()[["user"]]
+    if (is.null(user) || is.na(user)) {
+      return("")
+    }
+    return(user)
+  }
+  paste(analyst, collapse = "/")
 }

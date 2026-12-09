@@ -112,6 +112,35 @@ test_that("deconvolve_run() validates arguments and displays optional progress",
   expect_length(res$components, 1L)
 })
 
+test_that("deconvolve_run() skips windows with no MS signal in the m/z range", {
+  withr::local_options(
+    moosaic.background_component = FALSE,
+    moosaic.als_thresh = 0.3,
+    # First analyte (40, 41) drops out, second (50, 51) stays.
+    moosaic.mz_min = 42
+  )
+  set.seed(7324)
+  exp <- make_synthetic_run(
+    n_comp = 2,
+    centers = c(5, 10),
+    widths = c(0.04, 0.04),
+    spectra = list(spec(c(40, 41)), spec(c(50, 51))),
+    carbons = 1:2
+  )
+  expect_message(
+    res <- suppressWarnings(deconvolve_run(exp)),
+    class = "moosaic-message-no_signal"
+  )
+  expect_s3_class(res, "moosaic_result")
+  expect_equal(nrow(res$windows), 2L) # skipped window is still listed
+  expect_length(res$components, 1L)
+  expect_equal(
+    vapply(res$components, \(x) x$rt, numeric(1)),
+    10,
+    tolerance = 0.01
+  )
+})
+
 test_that("deconvolve_run() marks the result as deconvolved", {
   withr::local_options(
     moosaic.background_component = FALSE,

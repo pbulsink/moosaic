@@ -11,7 +11,12 @@
 #' @param exp A `gcms_fid_exp` object, ideally after [align_detectors()].
 #'
 #' @return A list of `moosaic_component` objects. A flat background component
-#'   is added last when `moosaic.background_component` is `TRUE`.
+#'   is added last when `moosaic.background_component` is `TRUE`. Windows too
+#'   degenerate to fit yield an empty list instead of an error: no MS signal
+#'   inside the `moosaic.mz_min`/`moosaic.mz_max` range (message of class
+#'   `no_signal`), or fewer scans or m/z columns than the rank the fit needs
+#'   (class `degenerate_window`; `ALS::als()` cannot handle the exact-zero
+#'   residuals such fits produce).
 #'
 #' @details The number of FID-seeded columns is capped at the number of
 #'   resolvable FID peaks (`.rank_fid()`), plus one when the window has a
@@ -51,6 +56,26 @@ process_window <- function(window, exp) {
   }
   mm <- extract_ms_matrix(exp, window)
   fid_det <- .extract_fid_window(exp, window, call = call)
+  if (ncol(mm$D) < 1L) {
+    w <- .parse_window(window, call = call)
+    .moosaic_inform(
+      "{.fn process_window}: window {w$window_id} ({w$start_rt}-{w$end_rt} min) has no MS signal inside the m/z range; skipping.",
+      class = "no_signal"
+    )
+    return(list())
+  }
+  # Degenerate windows (fewer scans, m/z or numerical rank than the rank the
+  # fit needs) make ALS hit exact-zero residuals, which ALS::als() cannot
+  # handle (division by a zero RSS gives NaN in its convergence test).
+  rank_min <- 1L + bg
+  if (min(dim(mm$D)) < rank_min || qr(mm$D)$rank < rank_min) {
+    w <- .parse_window(window, call = call)
+    .moosaic_inform(
+      "{.fn process_window}: window {w$window_id} ({w$start_rt}-{w$end_rt} min) is degenerate ({nrow(mm$D)} scans x {ncol(mm$D)} m/z, matrix rank {qr(mm$D)$rank}) for rank {rank_min}; skipping.",
+      class = "degenerate_window"
+    )
+    return(list())
+  }
   rk <- estimate_rank(
     mm$D,
     fid_det,

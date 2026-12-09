@@ -16,3 +16,6 @@ test-report.pdf
 processed_data_20261202.RDS
 .posit/assistant/plans/SPEC.md
 dev/ms_acquisition_tests.md
+dev/26241-01_phenols_ms-*
+dev/26241-01_phenols_fid-*
+dev/

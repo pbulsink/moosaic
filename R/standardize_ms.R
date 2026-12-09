@@ -49,10 +49,15 @@
         call = call
       )
     }
+    data <- as.matrix(raw$MS1)
+    # Derive rt/tic from MS1 (the centroided peaks) rather than raw$TIC: the
+    # instrument can write scan headers with no peaks, which chromConverter
+    # keeps in TIC but drops from MS1, leaving the two out of sync.
+    tic_by_scan <- rowsum(as.numeric(data[, 3]), as.numeric(data[, 1]))
     return(list(
-      data = as.matrix(raw$MS1),
-      rt = raw$rt %||% sort(unique(raw$MS1[, 1])),
-      tic = raw$TIC[, 2]
+      data = data,
+      rt = as.numeric(rownames(tic_by_scan)),
+      tic = as.numeric(tic_by_scan[, 1])
     ))
   }
 
