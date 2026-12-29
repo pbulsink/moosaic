@@ -10,6 +10,12 @@
 #' @details Localized fits overlap for context. Only components whose apex is
 #'   owned by each window's core are returned, avoiding repeated assignment
 #'   of an identical boundary apex. Shifted duplicate estimates can remain.
+#'   With `moosaic.fid_integration_method = "vertical_drop"` (default), FID
+#'   areas are integrated on the original unsmoothed sampling grid between
+#'   resolved peak boundaries down to zero, after all fits are assembled.
+#'   Unresolved components share a peak by fitted-profile proportions.
+#'   Integration bounds are independent of fitting cores, and shared valleys
+#'   are counted once. `"als_share"` retains legacy core-only integration.
 #' @examples
 #' \dontrun{
 #' result <- deconvolve_run(exp)
@@ -31,6 +37,7 @@ deconvolve_run <- function(exp, verbose = FALSE) {
       call = rlang::current_env()
     )
   }
+  method <- .fid_integration_method(call = rlang::current_env())
   windows <- detect_fid_windows(exp)
   verbose <- verbose && nrow(windows) > 0L
   if (verbose) {
@@ -44,12 +51,16 @@ deconvolve_run <- function(exp, verbose = FALSE) {
       if (verbose) {
         utils::setTxtProgressBar(pb, i)
       }
-      process_window(windows[i, ], exp)
+      process_window(windows[i, ], exp, fid_integration = "als_share")
     }
   )
 
+  components <- unlist(comps, recursive = FALSE)
+  if (method == "vertical_drop") {
+    components <- .integrate_fid_components(components, exp$fid)
+  }
   structure(
-    list(components = unlist(comps, recursive = FALSE), windows = windows),
+    list(components = components, windows = windows),
     class = "moosaic_result",
     stage = "deconvolved"
   )

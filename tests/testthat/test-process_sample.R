@@ -106,6 +106,19 @@ test_that("process_sample() rejects invalid verbose values before reading files"
   expect_length(calls(), 0L)
 })
 
+test_that("process_sample() rejects an invalid FID integration method before reading files", {
+  calls <- mock_pipeline()
+  withr::local_options(
+    moosaic.library_path = list(tempdir()),
+    moosaic.fid_integration_method = "skim"
+  )
+  expect_error(
+    process_sample("a.ms", "a.ch", sample_info("S1")),
+    class = "moosaic-error-bad_argument"
+  )
+  expect_length(calls(), 0L)
+})
+
 test_that("process_sample() validates the search library before reading files", {
   calls <- mock_pipeline()
   withr::local_options(moosaic.library_path = list("missing-library"))

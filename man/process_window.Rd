@@ -4,7 +4,7 @@
 \alias{process_window}
 \title{Deconvolve one window}
 \usage{
-process_window(window, exp)
+process_window(window, exp, fid_integration = NULL)
 }
 \arguments{
 \item{window}{A one-row data frame such as a row of \code{\link[=detect_fid_windows]{detect_fid_windows()}},
@@ -14,6 +14,11 @@ parallel analysis, since an unresolved shoulder is easily outvoted by
 the cheaper rank methods.}
 
 \item{exp}{A \code{gcms_fid_exp} object, ideally after \code{\link[=align_detectors]{align_detectors()}}.}
+
+\item{fid_integration}{\code{"vertical_drop"} (integrate the original FID
+between resolved boundaries down to zero, sharing unresolved peaks by
+fitted profiles) or \code{"als_share"} (legacy scan-share integration within
+the window's ownership core). \code{NULL} uses \code{moosaic.fid_integration_method}.}
 }
 \value{
 A list of \code{moosaic_component} objects. A flat background component
@@ -45,4 +50,16 @@ chromatogram (\code{.add_ms_seeds()}, at most
 model-ion peak shape (\code{.model_peak_spectrum()}). Their FID area is
 apportioned by ALS scan shares like any other component. With
 \code{"fid-only"} (default) only FID-derived columns are fitted.
+
+Vertical-drop areas use the whole resolved FID peak even when its bounds
+extend beyond the fitting interval. No valley-connecting baseline or
+tangent skim is subtracted. Any instrument baseline offset or drift must
+be corrected separately. \code{\link[=deconvolve_run]{deconvolve_run()}} assigns areas after all
+windows are fitted so unresolved components across cores share area once.
+}
+\examples{
+\dontrun{
+process_window(list(start_rt = 5, end_rt = 5.2), exp)
+}
+
 }

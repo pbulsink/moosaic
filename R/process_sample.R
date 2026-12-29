@@ -371,6 +371,7 @@ process_sample <- function(
     \(x) is.finite(x) && x >= 3 && x %% 2 == 1 && x == round(x),
     "an odd integer of at least 3"
   )
+  .fid_integration_method(call = call)
   baseline_method <- .get_moosaic_option("fid_baseline_method")
   if (
     !is.character(baseline_method) ||

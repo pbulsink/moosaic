@@ -1,9 +1,10 @@
 # moosaic 0.0.0.9000
 
+* FID quantification now defaults to vertical-drop integration of the original unsmoothed FID between resolved peak boundaries and a zero baseline, without tangent or valley-connecting skims. Unresolved components share the full peak by fitted-profile proportions. Areas are assigned after all localized fits, independently of fitting cores. Set `fid_integration_method = "als_share"` with `set_moosaic_options()` to retain legacy integration. Reprocess existing results to use the new areas.
 * `process_sample()` gains a `report_path` argument; when set, it writes the PDF and Excel reports to that path (each writer substitutes its own extension) once quantification and summarisation finish.
 * New `print()` methods for `gcms_fid_exp`, `moosaic_result` and `moosaic_sample`. Each stage function now stamps a `stage` attribute so a single adaptive `print()` summarises the object at any point in the pipeline.
 * `process_sample()` verbose output now gives a clear FID baseline verdict (with numeric detail only when it fails) and an identification count/quality breakdown, replacing the placeholder messages.
 * `process_sample()` validates processing options and the spectral search library before reading input files.
-* `deconvolve_run()` supports optional progress reporting and retains localized components by non-overlapping apex ownership, with core-only FID integration to avoid counting overlapping context twice.
+* `deconvolve_run()` supports optional progress reporting and retains localized components by non-overlapping apex ownership.
 * `detect_fid_windows()` localizes crowded merged regions using new `window_max_width` (0.5 min) and `window_max_peaks` (4) options. Both accept `Inf` to restore legacy merging. Fit intervals retain padding and at least two available MS scans.
 * `identify_components()` reports the searchable component count and displays a progress bar when `verbose = TRUE`, preserving the batched library search.

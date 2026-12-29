@@ -157,3 +157,32 @@ test_that("deconvolve_run() marks the result as deconvolved", {
   res <- suppressMessages(suppressWarnings(deconvolve_run(exp)))
   expect_identical(attr(res, "stage"), "deconvolved")
 })
+
+test_that("deconvolve_run() conserves vertical-drop area across localized fitting cores", {
+  withr::local_options(
+    moosaic.background_component = FALSE,
+    moosaic.rank_methods = "svd",
+    moosaic.window_max_width = 0.08,
+    moosaic.window_max_peaks = 1L,
+    moosaic.fid_integration_method = "vertical_drop"
+  )
+  exp <- make_synthetic_run(
+    2,
+    c(0.4, 0.6),
+    c(0.04, 0.04),
+    list(spec(c(40, 41)), spec(c(50, 51))),
+    c(1, 1),
+    duration = 1
+  )
+  exp$fid$intensity <- exp$fid$intensity - 5 - 0.02 * exp$fid$rt
+  out <- suppressMessages(deconvolve_run(exp))
+  expect_gt(nrow(out$windows), 2L)
+  expect_length(out$components, 2L)
+  expect_equal(
+    sum(vapply(out$components, \(x) x$area_fid, 1)),
+    200 * sqrt(2 * pi) * 0.04 / (2 * sqrt(2 * log(2))),
+    tolerance = 0.02
+  )
+  withr::local_options(moosaic.fid_integration_method = "skim")
+  expect_error(deconvolve_run(exp), class = "moosaic-error-bad_argument")
+})

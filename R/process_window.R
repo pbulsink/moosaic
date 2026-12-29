@@ -9,6 +9,10 @@
 #'   parallel analysis, since an unresolved shoulder is easily outvoted by
 #'   the cheaper rank methods.
 #' @param exp A `gcms_fid_exp` object, ideally after [align_detectors()].
+#' @param fid_integration `"vertical_drop"` (integrate the original FID
+#'   between resolved boundaries down to zero, sharing unresolved peaks by
+#'   fitted profiles) or `"als_share"` (legacy scan-share integration within
+#'   the window's ownership core). `NULL` uses `moosaic.fid_integration_method`.
 #'
 #' @return A list of `moosaic_component` objects. A flat background component
 #'   is added last when `moosaic.background_component` is `TRUE`. Windows too
@@ -35,9 +39,21 @@
 #'   apportioned by ALS scan shares like any other component. With
 #'   `"fid-only"` (default) only FID-derived columns are fitted.
 #'
+#'   Vertical-drop areas use the whole resolved FID peak even when its bounds
+#'   extend beyond the fitting interval. No valley-connecting baseline or
+#'   tangent skim is subtracted. Any instrument baseline offset or drift must
+#'   be corrected separately. [deconvolve_run()] assigns areas after all
+#'   windows are fitted so unresolved components across cores share area once.
+#'
+#' @examples
+#' \dontrun{
+#' process_window(list(start_rt = 5, end_rt = 5.2), exp)
+#' }
+#'
 #' @export
-process_window <- function(window, exp) {
+process_window <- function(window, exp, fid_integration = NULL) {
   call <- rlang::current_env()
+  fid_integration <- .fid_integration_method(fid_integration, call = call)
   if (!is_gcms_fid_exp(exp)) {
     .moosaic_abort(
       "{.arg exp} must be a {.cls gcms_fid_exp} object.",
@@ -125,7 +141,17 @@ process_window <- function(window, exp) {
     fit$spectra[, k] <- s * max(fit$spectra[, k])
   }
   fid_raw <- .extract_fid_window(exp, window, raw = TRUE, call = call)
-  .build_components(fit, fid_raw, window, background = bg, call = call)
+  components <- .build_components(
+    fit,
+    fid_raw,
+    window,
+    background = bg,
+    call = call
+  )
+  if (fid_integration == "vertical_drop") {
+    components <- .integrate_fid_components(components, exp$fid, call = call)
+  }
+  components
 }
 
 # Upper bound on FID-seeded columns: resolvable FID peaks, one more for a

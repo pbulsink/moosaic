@@ -41,6 +41,38 @@ test_that("process_window() adds an optional background component", {
   expect_true(comps[[3]]$is_background)
 })
 
+test_that("process_window() integrates the full FID peak beyond its fitting interval", {
+  withr::local_options(
+    moosaic.background_component = FALSE,
+    moosaic.rank_methods = "svd",
+    moosaic.fid_integration_method = "vertical_drop"
+  )
+  exp <- make_synthetic_run(
+    1,
+    0.5,
+    0.05,
+    list(spec(c(40, 41, 42))),
+    1,
+    duration = 1
+  )
+  exp$fid$intensity <- exp$fid$intensity - 5 - 0.02 * exp$fid$rt
+  win <- list(window_id = 1L, start_rt = 0.49, end_rt = 0.51)
+  out <- suppressMessages(process_window(win, exp))
+  expect_length(out, 1L)
+  sigma <- 0.05 / (2 * sqrt(2 * log(2)))
+  expect_equal(out[[1]]$area_fid, 100 * sqrt(2 * pi) * sigma, tolerance = 0.02)
+  legacy <- suppressMessages(process_window(
+    win,
+    exp,
+    fid_integration = "als_share"
+  ))
+  expect_gt(out[[1]]$area_fid, 2 * legacy[[1]]$area_fid)
+  expect_error(
+    process_window(win, exp, fid_integration = "skim"),
+    class = "moosaic-error-bad_argument"
+  )
+})
+
 test_that("process_window() forces parallel analysis only for shoulder windows", {
   withr::local_options(moosaic.background_component = FALSE)
   seen <- logical()

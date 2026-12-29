@@ -179,6 +179,7 @@ All defaults in **one file**: `R/aaa-options.R` (`.moosaic_default_options()`); 
 | `moosaic.search_threads` | `1L` | search |
 | `moosaic.ri_column_type` | `"semi-standard non-polar"` (validate against mspepsearchr choices) | search |
 | `moosaic.min_match_factor` | `600` | candidate filter |
+| `moosaic.fid_integration_method` | `"vertical_drop"` (`"vertical_drop"`, `"als_share"`) | component FID integration |
 | `moosaic.ri_calibration_path` | `NULL` | RI |
 | `moosaic.mz_min` / `mz_max` / `mz_bin` | `35`, `500`, `1` | matrix building |
 | `moosaic.align_engine` | `"xcorr"` (`"xcorr"`, `"gcalignr"`) | alignment |
@@ -574,6 +575,25 @@ Uses raw FID component areas only (integration, no smoothing).
 | `is_solvent.R` | `.is_solvent(name)` | no (ported) |
 | `interpolate_unknowns.R` | `.interpolate_unknowns(tbl)` | no (ported) |
 | `check_fid_baseline.R` | `.check_fid_baseline(fid)` | no — verifies raw baseline ~0 or linear; warns otherwise |
+| `integrate_fid_components.R` | `.integrate_fid_components(components, fid, peaks = NULL, call)` | no — original-grid vertical-drop areas, with fitted shares within unresolved peaks |
+
+FID areas default to vertical drops from resolved peak boundaries to a zero
+baseline, without valley-connecting or tangent skims. Detect resolved parents
+without splitting shoulders, then refine their bounds with a whole-trace
+morphological baseline envelope on a smoothed copy. The envelope is only for
+finding bounds, never for subtraction from integrated FID. Integrate the
+original unsmoothed FID, interpolating interval endpoints. Background components
+receive no area. Components inside a resolved parent share its area by fitted
+profile proportions; interpolate unsupported shares and extend them at the
+tails to conserve area, aborting if all profiles are unsupported. Instrument
+offset or drift must be corrected separately.
+
+`deconvolve_run()` assembles all core-owned components before assigning FID
+areas, so integration spans are independent of fit ownership cores. Standalone
+`process_window(window, exp, fid_integration = NULL)` integrates the full
+resolved parent even beyond its fit interval. `fid_integration_method =
+"als_share"` preserves legacy core-only integration. Stored results must be
+reprocessed to change their integration method.
 
 Data copied from fidms: `atomic_weights`, `calibration_targets`, `calibration_points`, `chemical_family_terms`, `solvent_names`.
 
@@ -653,6 +673,7 @@ Each step: unit tests → implement → stage tests → challenge tests → cove
 | RI file | ChemStation `.CAL` format confirmed (1.4). |
 | ALS baseline | Confirmed: last column of C (1.2). |
 | FID scaling | Read with `scale = TRUE` (chromConverter default). |
+| FID integration | Default to original-grid vertical drops to zero at resolved boundaries; use fitted proportions only within unresolved parents. Whole-run area assignment is independent of fitting cores. `"als_share"` remains opt-in for reproducibility. |
 | Dependencies | Approved. |
 | Alignment engine | Default changed to `"xcorr"`; GCalignR (~700 s per run in profiling) is opt-in only and no longer run as a cross-check. Its peak recombination is reserved for post-deconvolution quantification needs (1.6). |
 | Pseudo F-ratio rank vote | `.rank_pfr()` adapts Giebelhaus et al. 2022 (doi:10.1016/j.chroma.2022.463499): F CDF of consecutive `s_k^2/s_{k+1}^2` with df `(w-1, w-2)`, as in the paper (cheap; no permutation null). Deviations, chosen on simulations: no autoscaling (it masks minor components); rank = last significant ratio, not leading run; only ratios up to `max_rank + 1` tested (tail ratios of noise are spuriously large). Cutoff 0.95, not the paper's 0.7 (0.7 over-calls). In the default `rank_methods` (always runs as a cheap vote; never gated like PA). |

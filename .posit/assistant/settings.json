@@ -1,0 +1,27 @@
+{
+  "sandbox": {
+    "enabled": false
+  },
+  "permission": {
+    "edit": {
+      "*.R": "allow",
+      "*.Rmd": "allow"
+    },
+    "skill": {
+      "r-code": "allow",
+      "tdd-workflow": "allow",
+      "document": "allow",
+      "github": "allow",
+      "vignette": "allow",
+      "test-coverage": "allow"
+    },
+    "executeCode": {
+      "*": "allow"
+    },
+    "bash": {
+      "air *": "allow",
+      "git diff *": "allow",
+      "git status *": "allow"
+    }
+  }
+}

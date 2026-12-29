@@ -29,6 +29,7 @@
     # FID processing
     moosaic.fid_smooth_window = 7L,
     moosaic.fid_baseline_method = "rolling_min",
+    moosaic.fid_integration_method = "vertical_drop",
     moosaic.peak_min_height_snr = 5,
     # Windows
     moosaic.window_padding = 0.02,
