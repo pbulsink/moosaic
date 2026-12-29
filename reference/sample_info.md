@@ -64,5 +64,5 @@ sample_info("S1", density = 0.85, analyst = c("A", "B"))
 #> Dilution:     1
 #> Methanol:     0 wt%
 #> Water:        0 wt%
-#> Report date:  2026-12-09
+#> Report date:  2026-12-29
 ```

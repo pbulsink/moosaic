@@ -877,14 +877,42 @@ similarity.</li>
 <th>Default</th>
 <th>Meaning</th>
 </tr></thead>
-<tbody><tr class="odd">
+<tbody>
+<tr class="odd">
 <td><code>moosaic.quant_style</code></td>
 <td><code>"internal"</code></td>
 <td>Polyarc style: <code>"internal"</code>, <code>"slope"</code>,
 <code>"slope_intercept"</code>, or <code>"quadratic"</code>
 </td>
-</tr></tbody>
+</tr>
+<tr class="even">
+<td><code>moosaic.fid_integration_method</code></td>
+<td><code>"vertical_drop"</code></td>
+<td>Original-grid vertical drops at resolved peak boundaries;
+<code>"als_share"</code> restores legacy core-only scan shares</td>
+</tr>
+</tbody>
 </table>
+<p><strong>FID integration</strong> uses the original unsmoothed FID
+between resolved peak boundaries and the zero baseline. Elevated valleys
+drop vertically to zero: no line connecting the valleys or tangent skim
+is subtracted. Bounds are refined using a whole-run baseline envelope
+only for locating peaks; that envelope is not subtracted from the
+integrated signal. Correct any instrument offset or drift separately
+before processing.</p>
+<p>Resolved peaks receive the full area between their boundaries.
+Multiple components in an unresolved peak share that area using
+fitted-profile proportions, interpolated onto the original FID grid.
+Unsupported tail points use the nearest supported proportions so their
+area is not discarded. <code><a href="../reference/deconvolve_run.html">deconvolve_run()</a></code> assigns areas after
+all fits, independently of fitting cores, to avoid losing tails or
+counting contextual overlap twice.</p>
+<p>To reproduce older areas, set
+<code>set_moosaic_options(fid_integration_method = "als_share")</code>
+before deconvolution. <code><a href="../reference/process_window.html">process_window()</a></code> also accepts
+<code>fid_integration</code> per call. Changing the option does not
+update stored areas; rerun deconvolution, identification and
+quantification.</p>
 <p><strong><code>moosaic.quant_style</code></strong> — the
 quantification model used by <code><a href="../reference/quantify.html">quantify()</a></code> when no
 <code>style</code> argument is given. With <code>"internal"</code>

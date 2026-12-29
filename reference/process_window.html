@@ -45,7 +45,7 @@ constraints, fits by MCR-ALS and assembles components.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">process_window</span><span class="op">(</span><span class="va">window</span>, <span class="va">exp</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">process_window</span><span class="op">(</span><span class="va">window</span>, <span class="va">exp</span>, fid_integration <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -62,6 +62,13 @@ the cheaper rank methods.</p></dd>
 
 <dt id="arg-exp">exp<a class="anchor" aria-label="anchor" href="#arg-exp"></a></dt>
 <dd><p>A <code>gcms_fid_exp</code> object, ideally after <code><a href="align_detectors.html">align_detectors()</a></code>.</p></dd>
+
+
+<dt id="arg-fid-integration">fid_integration<a class="anchor" aria-label="anchor" href="#arg-fid-integration"></a></dt>
+<dd><p><code>"vertical_drop"</code> (integrate the original FID
+between resolved boundaries down to zero, sharing unresolved peaks by
+fitted profiles) or <code>"als_share"</code> (legacy scan-share integration within
+the window's ownership core). <code>NULL</code> uses <code>moosaic.fid_integration_method</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -91,8 +98,21 @@ chromatogram (<code><a href="dot-add_ms_seeds.html">.add_ms_seeds()</a></code>, 
 model-ion peak shape (<code><a href="dot-model_peak_spectrum.html">.model_peak_spectrum()</a></code>). Their FID area is
 apportioned by ALS scan shares like any other component. With
 <code>"fid-only"</code> (default) only FID-derived columns are fitted.</p>
+<p>Vertical-drop areas use the whole resolved FID peak even when its bounds
+extend beyond the fitting interval. No valley-connecting baseline or
+tangent skim is subtracted. Any instrument baseline offset or drift must
+be corrected separately. <code><a href="deconvolve_run.html">deconvolve_run()</a></code> assigns areas after all
+windows are fitted so unresolved components across cores share area once.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+<span class="r-in"><span><span class="fu">process_window</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>start_rt <span class="op">=</span> <span class="fl">5</span>, end_rt <span class="op">=</span> <span class="fl">5.2</span><span class="op">)</span>, <span class="va">exp</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

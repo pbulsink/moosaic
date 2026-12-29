@@ -6,7 +6,7 @@ constraints, fits by MCR-ALS and assembles components.
 ## Usage
 
 ``` r
-process_window(window, exp)
+process_window(window, exp, fid_integration = NULL)
 ```
 
 ## Arguments
@@ -25,6 +25,13 @@ process_window(window, exp)
 
   A `gcms_fid_exp` object, ideally after
   [`align_detectors()`](https://pbulsink.github.io/moosaic/reference/align_detectors.md).
+
+- fid_integration:
+
+  `"vertical_drop"` (integrate the original FID between resolved
+  boundaries down to zero, sharing unresolved peaks by fitted profiles)
+  or `"als_share"` (legacy scan-share integration within the window's
+  ownership core). `NULL` uses `moosaic.fid_integration_method`.
 
 ## Value
 
@@ -60,3 +67,19 @@ from the model-ion peak shape
 Their FID area is apportioned by ALS scan shares like any other
 component. With `"fid-only"` (default) only FID-derived columns are
 fitted.
+
+Vertical-drop areas use the whole resolved FID peak even when its bounds
+extend beyond the fitting interval. No valley-connecting baseline or
+tangent skim is subtracted. Any instrument baseline offset or drift must
+be corrected separately.
+[`deconvolve_run()`](https://pbulsink.github.io/moosaic/reference/deconvolve_run.md)
+assigns areas after all windows are fitted so unresolved components
+across cores share area once.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+process_window(list(start_rt = 5, end_rt = 5.2), exp)
+} # }
+```

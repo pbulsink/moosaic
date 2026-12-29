@@ -2,6 +2,15 @@
 
 ## moosaic 0.0.0.9000
 
+- FID quantification now defaults to vertical-drop integration of the
+  original unsmoothed FID between resolved peak boundaries and a zero
+  baseline, without tangent or valley-connecting skims. Unresolved
+  components share the full peak by fitted-profile proportions. Areas
+  are assigned after all localized fits, independently of fitting cores.
+  Set `fid_integration_method = "als_share"` with
+  [`set_moosaic_options()`](https://pbulsink.github.io/moosaic/reference/set_moosaic_options.md)
+  to retain legacy integration. Reprocess existing results to use the
+  new areas.
 - [`process_sample()`](https://pbulsink.github.io/moosaic/reference/process_sample.md)
   gains a `report_path` argument; when set, it writes the PDF and Excel
   reports to that path (each writer substitutes its own extension) once
@@ -20,8 +29,7 @@
   reading input files.
 - [`deconvolve_run()`](https://pbulsink.github.io/moosaic/reference/deconvolve_run.md)
   supports optional progress reporting and retains localized components
-  by non-overlapping apex ownership, with core-only FID integration to
-  avoid counting overlapping context twice.
+  by non-overlapping apex ownership.
 - [`detect_fid_windows()`](https://pbulsink.github.io/moosaic/reference/detect_fid_windows.md)
   localizes crowded merged regions using new `window_max_width` (0.5
   min) and `window_max_peaks` (4) options. Both accept `Inf` to restore

@@ -37,7 +37,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.0.9000" id="moosaic-0009000">moosaic 0.0.0.9000<a class="anchor" aria-label="anchor" href="#moosaic-0009000"></a></h2>
-<ul><li>
+<ul><li>FID quantification now defaults to vertical-drop integration of the original unsmoothed FID between resolved peak boundaries and a zero baseline, without tangent or valley-connecting skims. Unresolved components share the full peak by fitted-profile proportions. Areas are assigned after all localized fits, independently of fitting cores. Set <code>fid_integration_method = "als_share"</code> with <code><a href="../reference/set_moosaic_options.html">set_moosaic_options()</a></code> to retain legacy integration. Reprocess existing results to use the new areas.</li>
+<li>
 <code><a href="../reference/process_sample.html">process_sample()</a></code> gains a <code>report_path</code> argument; when set, it writes the PDF and Excel reports to that path (each writer substitutes its own extension) once quantification and summarisation finish.</li>
 <li>New <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> methods for <code>gcms_fid_exp</code>, <code>moosaic_result</code> and <code>moosaic_sample</code>. Each stage function now stamps a <code>stage</code> attribute so a single adaptive <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> summarises the object at any point in the pipeline.</li>
 <li>
@@ -45,7 +46,7 @@
 <li>
 <code><a href="../reference/process_sample.html">process_sample()</a></code> validates processing options and the spectral search library before reading input files.</li>
 <li>
-<code><a href="../reference/deconvolve_run.html">deconvolve_run()</a></code> supports optional progress reporting and retains localized components by non-overlapping apex ownership, with core-only FID integration to avoid counting overlapping context twice.</li>
+<code><a href="../reference/deconvolve_run.html">deconvolve_run()</a></code> supports optional progress reporting and retains localized components by non-overlapping apex ownership.</li>
 <li>
 <code><a href="../reference/detect_fid_windows.html">detect_fid_windows()</a></code> localizes crowded merged regions using new <code>window_max_width</code> (0.5 min) and <code>window_max_peaks</code> (4) options. Both accept <code>Inf</code> to restore legacy merging. Fit intervals retain padding and at least two available MS scans.</li>
 <li>

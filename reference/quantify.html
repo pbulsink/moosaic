@@ -99,7 +99,17 @@ retention time: the peak table columns plus <code>origin</code>, <code>family</c
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Only the raw (unsmoothed) FID component areas are used. Peaks
+    <p>Only the unsmoothed FID component areas are used. By default,
+<code><a href="deconvolve_run.html">deconvolve_run()</a></code> and <code><a href="process_window.html">process_window()</a></code> use vertical-drop integration
+on the original FID sampling grid: resolved peak boundaries drop to
+zero, with no line connecting the valleys and no tangent skim. Components
+within an unresolved peak share its complete area by fitted-profile
+proportions. Fitting-window cores do not truncate these areas.
+The input FID should have a zero baseline; any instrument offset or drift
+must be corrected separately, not by joining peak valleys.
+Set <code>moosaic.fid_integration_method = "als_share"</code> before deconvolution
+to retain the previous core-only scan-share areas.
+Peaks
 without an identification receive an estimated formula by interpolation
 along the run (see <code><a href="dot-interpolate_unknowns.html">.interpolate_unknowns()</a></code>), so every peak is quantified.
 With <code>"internal"</code>, amounts are normalised to total <code>1e6 * density</code>
@@ -108,8 +118,8 @@ curve, calibration targets found in the sample (matched by name) are read
 off their curve, scaled by the dilution, and all other peaks are scaled
 from the nearest preceding target of the same type (hydrocarbon or
 oxygenate). Calibration points with a zero response are treated as below
-detection. Overlapping components share the raw FID area according to the
-fitted profiles (see <code><a href="dot-apportion_fid_area.html">.apportion_fid_area()</a></code>).</p>
+detection. Quantification uses the stored component areas; changing the
+integration method requires rerunning deconvolution.</p>
     </div>
 
     <div class="section level2">

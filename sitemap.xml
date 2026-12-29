@@ -48,6 +48,7 @@
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-estimate_noise.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-extract_fid_window.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-extract_metadata.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/dot-fid_integration_method.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-find_local_maxima.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-find_peak_bounds.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-find_shoulders.html</loc></url>
@@ -56,6 +57,7 @@
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-get_moosaic_option.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-half_width_sigma.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-infer_result_stage.html</loc></url>
+<url><loc>https://pbulsink.github.io/moosaic/reference/dot-integrate_fid_components.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-integrate_trapezoid.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-interpolate_unknowns.html</loc></url>
 <url><loc>https://pbulsink.github.io/moosaic/reference/dot-is_background_component.html</loc></url>

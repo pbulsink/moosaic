@@ -454,6 +454,31 @@ specify_identification_penalties(
 | Option | Default | Meaning |
 |----|----|----|
 | `moosaic.quant_style` | `"internal"` | Polyarc style: `"internal"`, `"slope"`, `"slope_intercept"`, or `"quadratic"` |
+| `moosaic.fid_integration_method` | `"vertical_drop"` | Original-grid vertical drops at resolved peak boundaries; `"als_share"` restores legacy core-only scan shares |
+
+**FID integration** uses the original unsmoothed FID between resolved
+peak boundaries and the zero baseline. Elevated valleys drop vertically
+to zero: no line connecting the valleys or tangent skim is subtracted.
+Bounds are refined using a whole-run baseline envelope only for locating
+peaks; that envelope is not subtracted from the integrated signal.
+Correct any instrument offset or drift separately before processing.
+
+Resolved peaks receive the full area between their boundaries. Multiple
+components in an unresolved peak share that area using fitted-profile
+proportions, interpolated onto the original FID grid. Unsupported tail
+points use the nearest supported proportions so their area is not
+discarded.
+[`deconvolve_run()`](https://pbulsink.github.io/moosaic/reference/deconvolve_run.md)
+assigns areas after all fits, independently of fitting cores, to avoid
+losing tails or counting contextual overlap twice.
+
+To reproduce older areas, set
+`set_moosaic_options(fid_integration_method = "als_share")` before
+deconvolution.
+[`process_window()`](https://pbulsink.github.io/moosaic/reference/process_window.md)
+also accepts `fid_integration` per call. Changing the option does not
+update stored areas; rerun deconvolution, identification and
+quantification.
 
 **`moosaic.quant_style`** — the quantification model used by
 [`quantify()`](https://pbulsink.github.io/moosaic/reference/quantify.md)

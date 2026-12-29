@@ -65,6 +65,9 @@ A named list of defaults (not assigned to
 #> $moosaic.fid_baseline_method
 #> [1] "rolling_min"
 #> 
+#> $moosaic.fid_integration_method
+#> [1] "vertical_drop"
+#> 
 #> $moosaic.peak_min_height_snr
 #> [1] 5
 #> 

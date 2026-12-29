@@ -50,6 +50,9 @@ moosaic_options()
 #> $moosaic.fid_baseline_method
 #> [1] "rolling_min"
 #> 
+#> $moosaic.fid_integration_method
+#> [1] "vertical_drop"
+#> 
 #> $moosaic.fid_smooth_window
 #> [1] 7
 #> 

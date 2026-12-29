@@ -30,7 +30,13 @@ table).
 
 Localized fits overlap for context. Only components whose apex is owned
 by each window's core are returned, avoiding repeated assignment of an
-identical boundary apex. Shifted duplicate estimates can remain.
+identical boundary apex. Shifted duplicate estimates can remain. With
+`moosaic.fid_integration_method = "vertical_drop"` (default), FID areas
+are integrated on the original unsmoothed sampling grid between resolved
+peak boundaries down to zero, after all fits are assembled. Unresolved
+components share a peak by fitted-profile proportions. Integration
+bounds are independent of fitting cores, and shared valleys are counted
+once. `"als_share"` retains legacy core-only integration.
 
 ## Examples
 

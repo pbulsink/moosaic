@@ -56,9 +56,20 @@ retention time: the peak table columns plus `origin`, `family`,
 
 ## Details
 
-Only the raw (unsmoothed) FID component areas are used. Peaks without an
-identification receive an estimated formula by interpolation along the
-run (see
+Only the unsmoothed FID component areas are used. By default,
+[`deconvolve_run()`](https://pbulsink.github.io/moosaic/reference/deconvolve_run.md)
+and
+[`process_window()`](https://pbulsink.github.io/moosaic/reference/process_window.md)
+use vertical-drop integration on the original FID sampling grid:
+resolved peak boundaries drop to zero, with no line connecting the
+valleys and no tangent skim. Components within an unresolved peak share
+its complete area by fitted-profile proportions. Fitting-window cores do
+not truncate these areas. The input FID should have a zero baseline; any
+instrument offset or drift must be corrected separately, not by joining
+peak valleys. Set `moosaic.fid_integration_method = "als_share"` before
+deconvolution to retain the previous core-only scan-share areas. Peaks
+without an identification receive an estimated formula by interpolation
+along the run (see
 [`.interpolate_unknowns()`](https://pbulsink.github.io/moosaic/reference/dot-interpolate_unknowns.md)),
 so every peak is quantified. With `"internal"`, amounts are normalised
 to total `1e6 * density` ug/mL (100 wt%); the reference peak is marked
@@ -66,9 +77,9 @@ to total `1e6 * density` ug/mL (100 wt%); the reference peak is marked
 sample (matched by name) are read off their curve, scaled by the
 dilution, and all other peaks are scaled from the nearest preceding
 target of the same type (hydrocarbon or oxygenate). Calibration points
-with a zero response are treated as below detection. Overlapping
-components share the raw FID area according to the fitted profiles (see
-[`.apportion_fid_area()`](https://pbulsink.github.io/moosaic/reference/dot-apportion_fid_area.md)).
+with a zero response are treated as below detection. Quantification uses
+the stored component areas; changing the integration method requires
+rerunning deconvolution.
 
 ## Examples
 
